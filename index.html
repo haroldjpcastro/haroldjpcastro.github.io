@@ -271,13 +271,22 @@
 
     .brand-title {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: clamp(11px, 2.9vw, 13px);
       font-weight: 600;
       color: var(--text-main);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .brand-role {
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 520px) {
+      .brand-role {
+        display: block;
+      }
     }
 
     .brand-status {
@@ -285,10 +294,11 @@
       align-items: center;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: clamp(9.5px, 2.3vw, 10px);
       font-weight: 500;
       color: var(--emerald-bright);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
+      line-height: 1.25;
       text-transform: uppercase;
     }
 
@@ -1171,7 +1181,7 @@
     <header class="topbar">
       <div class="topbar-inner">
         <a href="#top" class="brand-lockup">
-          <span class="brand-title">HAROLD CASTRO // AI &amp; SYSTEMS ENGINEER</span>
+          <span class="brand-title">HAROLD CASTRO <span class="brand-role">// AI &amp; SYSTEMS ENGINEER</span></span>
           <span class="brand-status">
             <span class="status-dot" aria-hidden="true"></span>
             AVAILABLE FOR PROJECTS &amp; ROLES
