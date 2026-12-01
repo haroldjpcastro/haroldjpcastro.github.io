@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+
+  <title>Harold Castro — AI Automation Systems Engineer &amp; Technical Operations Architect</title>
+  <meta name="description" content="Harold Castro architects full-stack AI automation pipelines, multi-agent systems, and zero-SaaS-bloat operational infrastructure—cutting manual handoffs from 98% to 22% and saving teams 20+ hrs/week and $12K+/yr.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://haroldjp89.github.io/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://haroldjp89.github.io/">
+  <meta property="og:title" content="Harold Castro — AI Automation Systems Engineer &amp; Technical Operations Architect">
+  <meta property="og:description" content="Enterprise-grade AI automations, Make.com / n8n / Python pipelines, and custom operational tooling with zero SaaS bloat.">
+  <meta property="og:image" content="https://haroldjp89.github.io/assets/og-image.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Harold Castro — AI Automation Systems Engineer">
+  <meta name="twitter:description" content="Building high-reliability, zero-SaaS-bloat execution infrastructure for fast-growing businesses.">
+  <meta name="twitter:image" content="https://haroldjp89.github.io/assets/og-image.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Structured Data (SEO & AI AEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://haroldjp89.github.io/#harold-castro",
+        "name": "Harold Castro",
+        "jobTitle": "AI Automation Systems Engineer & Technical Operations Architect",
+        "description": "Architects full-stack automation pipelines, multi-agent AI systems, and automated data engines that run 24/7—replacing expensive SaaS tools and saving teams 20+ hours per week per workflow.",
+        "url": "https://haroldjp89.github.io/",
+        "email": "mailto:haroldjpcastro@gmail.com",
+        "sameAs": [
+          "https://www.linkedin.com/in/harold-castro-46335b302/",
+          "https://wa.me/message/6UUMRVIL2NJUH1"
+        ],
+        "knowsAbout": [
+          "AI Automation",
+          "Multi-Agent Systems",
+          "Make.com",
+          "n8n",
+          "Zapier",
+          "Google Apps Script",
+          "Python",
+          "FastAPI",
+          "OpenAI API",
+          "Anthropic Claude API",
+          "Shopify GraphQL API",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "Harold Castro — AI Automation & Operations Architecture",
+        "provider": { "@id": "https://haroldjp89.github.io/#harold-castro" },
+        "url": "https://haroldjp89.github.io/",
+        "areaServed": "Worldwide",
+        "serviceType": [
+          "AI & Multi-Agent Systems Integration",
+          "Workflow & Data Pipeline Automation",
+          "SaaS Cost Reduction & Custom Tooling",
+          "Operations & SOP Systemization"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #060A08;
+      --bg-elevated: #0B120F;
+      --bg-surface: rgba(13, 22, 18, 0.78);
+      --bg-surface-hover: rgba(19, 33, 27, 0.90);
+      --bg-subcard: rgba(16, 28, 23, 0.72);
+      --bg-input: rgba(8, 14, 11, 0.88);
+      --bg-topbar: rgba(8, 13, 11, 0.72);
+
+      --glass-border: rgba(167, 243, 208, 0.10);
+      --glass-border-light: rgba(110, 231, 183, 0.24);
+      --specular-edge: inset 0 1px 0 0 rgba(209, 250, 229, 0.14);
+
+      --emerald-deep: #064E3B;
+      --emerald-primary: #059669;
+      --emerald-bright: #10B981;
+      --emerald-glow: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+
+      --accent-teal: #2DD4BF;
+      --accent-amber: #F59E0B;
+      --accent-rose: #F43F5E;
+
+      --text-main: #F4FBF7;
+      --text-secondary: #D1FAE5;
+      --text-muted: #94A89E;
+      --text-dim: #647A6F;
+
+      --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #D1FAE5 55%, #6EE7B7 100%);
+      --title-muted-ink: #86A396;
+      --btn-primary-bg: linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%);
+      --btn-primary-hover: linear-gradient(135deg, #34D399 0%, #10B981 50%, #059669 100%);
+      --btn-primary-ink: #03150E;
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(16, 185, 129, 0.07) 0%, transparent 55%);
+      --ambient-glow-1: rgba(5, 150, 105, 0.18);
+      --ambient-glow-2: rgba(13, 148, 136, 0.12);
+
+      --card-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(52, 211, 153, 0.18);
+      --btn-shadow: 0 4px 16px -2px rgba(5, 150, 105, 0.42), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    html[data-theme="light"], body[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #F3F7F5;
+      --bg-elevated: #FFFFFF;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-hover: rgba(236, 253, 245, 0.75);
+      --bg-subcard: #EDF3F0;
+      --bg-input: #FFFFFF;
+      --bg-topbar: rgba(255, 255, 255, 0.78);
+
+      --glass-border: rgba(6, 78, 59, 0.10);
+      --glass-border-light: rgba(5, 150, 105, 0.28);
+      --specular-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+
+      --emerald-primary: #047857;
+      --emerald-bright: #059669;
+      --emerald-glow: #10B981;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+
+      --text-main: #0B1913;
+      --text-secondary: #065F46;
+      --text-muted: #465B51;
+      --text-dim: #6B7F75;
+
+      --title-gradient: linear-gradient(135deg, #06281E 0%, #065F46 60%, #059669 100%);
+      --title-muted-ink: #5A7166;
+      --btn-primary-bg: linear-gradient(135deg, #059669 0%, #047857 55%, #064E3B 100%);
+      --btn-primary-hover: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
+      --btn-primary-ink: #FFFFFF;
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(5, 150, 105, 0.05) 0%, transparent 58%);
+      --ambient-glow-1: rgba(16, 185, 129, 0.10);
+      --ambient-glow-2: rgba(13, 148, 136, 0.07);
+
+      --card-shadow: 0 14px 34px -14px rgba(6, 40, 30, 0.10), 0 2px 6px -1px rgba(6, 40, 30, 0.05);
+      --card-shadow-hover: 0 20px 42px -12px rgba(6, 78, 59, 0.15), 0 0 0 1px rgba(5, 150, 105, 0.22);
+      --btn-shadow: 0 4px 14px -2px rgba(4, 120, 87, 0.30), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.011em;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Ambient Cinema Backdrop */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 45% at 18% 8%, var(--ambient-glow-1) 0%, transparent 70%),
+        radial-gradient(50% 40% at 84% 22%, var(--ambient-glow-2) 0%, transparent 70%);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: max(20px, env(safe-area-inset-left, 0px));
+      padding-right: max(20px, env(safe-area-inset-right, 0px));
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Frosted Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: var(--bg-topbar);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px max(20px, env(safe-area-inset-right, 0px)) 10px max(20px, env(safe-area-inset-left, 0px));
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--emerald-bright);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 10px var(--emerald-glow);
+      animation: pulse-dot 2.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--text-main); }
+
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring), background 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 13px;
+      font-size: 12.5px;
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      box-shadow: var(--btn-shadow);
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--glass-border-light);
+      box-shadow: var(--specular-edge);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--emerald-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon-only {
+      width: 38px;
+      min-height: 38px;
+      padding: 0;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--specular-edge);
+    }
+
+    .btn-icon-only:hover {
+      color: var(--text-main);
+      border-color: var(--glass-border-light);
+    }
+
+    .btn-icon-nudge {
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .btn:hover .btn-icon-nudge {
+      transform: translateX(2px);
+    }
+
+    .btn-label-desktop { display: none; }
+    @media (min-width: 480px) {
+      .btn-label-desktop { display: inline; }
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+    @media (min-width: 1024px) {
+      .mobile-menu-btn { display: none; }
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--glass-border);
+      background: var(--bg-elevated);
+      padding: 12px 20px 16px;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-drawer-links a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .mobile-drawer-links a:hover {
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+    }
+
+    /* Specular Glass Cards */
+    .glass-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      box-shadow: var(--card-shadow), var(--specular-edge);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring), border-color 0.3s ease;
+    }
+
+    .specular-card {
+      background-image: var(--card-wash);
+      overflow: hidden;
+    }
+
+    .specular-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+        rgba(52, 211, 153, 0.11),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .specular-card:hover::before { opacity: 1; }
+
+    .specular-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover), var(--specular-edge);
+      border-color: var(--glass-border-light);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 48px 0 36px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.85fr);
+        gap: 36px;
+      }
+    }
+
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--glass-border-light);
+      color: var(--emerald-bright);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .hero-h1 {
+      font-size: clamp(1.85rem, 3.6vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.12;
+      background: var(--title-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.35vw, 1.125rem);
+      color: var(--text-muted);
+      max-width: 62ch;
+      margin: 0 0 22px;
+      line-height: 1.65;
+    }
+
+    .hero-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--specular-edge);
+      transition: transform 0.3s var(--ease-spring), border-color 0.3s ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-light);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: clamp(0.92rem, 1.8vw, 1.35rem);
+      font-weight: 700;
+      color: var(--emerald-bright);
+      line-height: 1.2;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      line-height: 1.3;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      .metric-label {
+        font-size: 10px;
+        line-height: 1.25;
+      }
+      .metric-card {
+        padding: 10px;
+      }
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 480px) {
+      .hero-ctas .btn {
+        width: 100%;
+      }
+    }
+
+    /* Hero Telemetry Card */
+    .telemetry-card {
+      padding: 20px;
+    }
+
+    .telemetry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--glass-border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .telemetry-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--emerald-bright);
+      font-weight: 600;
+    }
+
+    .telemetry-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .telemetry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      font-size: 12.5px;
+    }
+
+    .telemetry-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .telemetry-name {
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .telemetry-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      flex-shrink: 0;
+    }
+
+    /* Section Spacing & Headers */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-bright);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 700;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--glass-border);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: var(--glass-border-light);
+    }
+
+    .filter-btn.active {
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border-color: var(--emerald-bright);
+    }
+
+    /* Systems Grid */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .systems-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .system-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .system-card.hidden-card {
+      display: none;
+    }
+
+    .system-cat {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-teal);
+      margin-bottom: 8px;
+    }
+
+    .system-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .system-metric-callout {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--emerald-soft);
+      border-left: 3px solid var(--emerald-bright);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .system-copy {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .system-copy strong {
+      color: var(--text-main);
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stack-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    /* Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pillar-card {
+      padding: 22px;
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid var(--glass-border-light);
+      margin-bottom: 14px;
+    }
+
+    .pillar-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pillar-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Tech Stack Grid */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .stack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .stack-group {
+      padding: 20px;
+    }
+
+    .stack-group-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    /* Impact Banner */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 1024px) {
+      .impact-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .impact-card {
+      padding: 22px 18px;
+    }
+
+    .impact-num {
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      font-weight: 700;
+      color: var(--emerald-bright);
+      margin-bottom: 6px;
+    }
+
+    .impact-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Footer / Contact CTA */
+    .cta-banner {
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .cta-banner {
+        padding: 44px 40px;
+      }
+    }
+
+    .cta-banner-title {
+      font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+      font-weight: 800;
+      max-width: 24ch;
+      margin: 0 auto 12px;
+    }
+
+    .cta-banner-sub {
+      color: var(--text-muted);
+      max-width: 52ch;
+      margin: 0 auto 24px;
+      font-size: 15px;
+    }
+
+    .contact-channels {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* Email Reach Dropdown/Panel */
+    .email-reach-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .email-menu {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 270px;
+      padding: 8px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--glass-border-light);
+      box-shadow: var(--card-shadow);
+      z-index: 60;
+      text-align: left;
+    }
+
+    .email-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .email-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .email-menu-item:hover {
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+    }
+
+    .site-footer {
+      padding: 28px 0 calc(92px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    @media (min-width: 768px) {
+      .site-footer {
+        padding-bottom: 36px;
+      }
+    }
+
+    /* Sticky Mobile Bottom CTA Bar (Thumb Zone) */
+    .mobile-thumb-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      background: var(--bg-topbar);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--glass-border);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-thumb-bar { display: none; }
+    }
+
+    .mobile-thumb-bar .btn-primary {
+      flex: 1;
+    }
+
+    /* Architecture Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 8, 6, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 20px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      padding: 26px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow-hover);
+      margin: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .arch-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    @media (min-width: 640px) {
+      .arch-flow {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .arch-step {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+    }
+
+    .arch-step-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 6px;
+    }
+
+    .arch-step ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .arch-step li { margin-bottom: 4px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--emerald-bright);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--card-shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-spring);
+      z-index: 120;
+    }
+
+    @media (min-width: 768px) {
+      .toast {
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- SECTION A: Sticky Frosted Topbar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand-lockup">
+          <span class="brand-title">HAROLD CASTRO // AI &amp; SYSTEMS ENGINEER</span>
+          <span class="brand-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            AVAILABLE FOR PROJECTS &amp; ROLES
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#systems">Systems</a>
+          <a href="#pillars">Core Pillars</a>
+          <a href="#stack">Stack</a>
+          <a href="#impact">Impact &amp; Proof</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" id="btnTheme" class="btn btn-icon-only" title="Theme: System" aria-label="Toggle theme (System, Dark, Light)">
+            <i data-lucide="monitor" width="16" height="16"></i>
+          </button>
+
+          <a href="https://calendar.app.google/1J6ZbnJsj2sQEoVB6" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <i data-lucide="calendar" width="15" height="15"></i>
+            <span class="btn-label-desktop">Book 20-Min Call</span>
+          </a>
+
+          <button type="button" id="btnMobileMenu" class="btn btn-icon-only mobile-menu-btn" aria-expanded="false" aria-label="Open navigation menu">
+            <i data-lucide="menu" width="17" height="17"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-links">
+          <a href="#systems">Live Systems &amp; Case Studies</a>
+          <a href="#pillars">Core Engineering Pillars</a>
+          <a href="#stack">Stack &amp; Architecture</a>
+          <a href="#impact">Impact &amp; Proof</a>
+          <a href="#contact">Contact &amp; Booking</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <!-- SECTION B: Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow-badge">
+              <i data-lucide="cpu" width="13" height="13"></i>
+              ENGINEERED FOR SCALABILITY &amp; ZERO SAAS BLOAT
+            </div>
+
+            <h1 id="hero-heading" class="hero-h1">
+              Building Enterprise-Grade AI Automations &amp; Operational Systems That Eliminate Manual Handoffs.
+            </h1>
+
+            <p class="hero-sub">
+              I architect full-stack automation pipelines, multi-agent AI systems, and automated data engines that run 24/7—replacing expensive SaaS tools and saving teams 20+ hours per week per workflow.
+            </p>
+
+            <div class="hero-metrics-strip">
+              <div class="metric-card">
+                <div class="metric-val">98% → 22%</div>
+                <div class="metric-label">Manual Handoff Reduction</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-val">$12K+/yr</div>
+                <div class="metric-label">SaaS Costs Saved</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-val">3,000+</div>
+                <div class="metric-label">Continuous Execution Runs</div>
+              </div>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="https://calendar.app.google/1J6ZbnJsj2sQEoVB6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Book a 20-Min Intro Call
+                <i data-lucide="arrow-right" width="16" height="16" class="btn-icon-nudge"></i>
+              </a>
+              <a href="#systems" class="btn btn-ghost">
+                Explore Live Systems
+                <i data-lucide="arrow-down" width="16" height="16"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Visual Anchor: Live Execution Telemetry -->
+          <aside class="glass-card specular-card telemetry-card" aria-label="Production System Telemetry">
+            <div class="telemetry-header">
+              <span>SYSTEM_EXECUTION_LEDGER</span>
+              <span class="telemetry-live">
+                <span class="status-dot" aria-hidden="true"></span>
+                99.9% UPTIME
+              </span>
+            </div>
+            <div class="telemetry-rows">
+              <div class="telemetry-row">
+                <div class="telemetry-row-left">
+                  <i data-lucide="calendar-sync" width="16" height="16" style="color: var(--emerald-bright); flex-shrink:0;"></i>
+                  <span class="telemetry-name">ExecSync Multi-Calendar</span>
+                </div>
+                <span class="telemetry-tag">0m Admin</span>
+              </div>
+              <div class="telemetry-row">
+                <div class="telemetry-row-left">
+                  <i data-lucide="package-check" width="16" height="16" style="color: var(--accent-teal); flex-shrink:0;"></i>
+                  <span class="telemetry-name">Shopify GraphQL Pipeline</span>
+                </div>
+                <span class="telemetry-tag">100% Auto PO</span>
+              </div>
+              <div class="telemetry-row">
+                <div class="telemetry-row-left">
+                  <i data-lucide="bot" width="16" height="16" style="color: var(--emerald-bright); flex-shrink:0;"></i>
+                  <span class="telemetry-name">AI Support Escalation</span>
+                </div>
+                <span class="telemetry-tag">90s FRT</span>
+              </div>
+              <div class="telemetry-row">
+                <div class="telemetry-row-left">
+                  <i data-lucide="shield-check" width="16" height="16" style="color: var(--accent-teal); flex-shrink:0;"></i>
+                  <span class="telemetry-name">Bustem IP Takedown</span>
+                </div>
+                <span class="telemetry-tag">150+ Claims</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION C: Featured Live Systems & Case Studies -->
+      <section id="systems" aria-labelledby="systems-heading">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Production Case Studies</div>
+            <h2 id="systems-heading" class="section-title">Featured Live Systems</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter systems by category">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI Systems</button>
+            <button type="button" class="filter-btn" data-filter="pipelines" role="tab" aria-selected="false">Data Pipelines</button>
+            <button type="button" class="filter-btn" data-filter="ops" role="tab" aria-selected="false">Ops Tools</button>
+          </div>
+        </div>
+
+        <div class="systems-grid" id="systemsGrid">
+          <!-- System 1 -->
+          <article class="glass-card specular-card system-card" data-tags="ai ops">
+            <div>
+              <div class="system-cat">Executive Productivity &amp; Workflow Automation</div>
+              <h3 class="system-title">ExecSync — Automated Multi-Calendar &amp; Task Orchestrator</h3>
+              <div class="system-metric-callout">
+                Reduced daily admin setup time from 45 mins to 0 mins • 100% sync accuracy over 8+ months
+              </div>
+              <p class="system-copy">
+                <strong>Problem:</strong> Founder managing 3 separate Google Workspace calendars, Notion task databases, and Slack alerts manually—leading to double-booking and missed follow-ups.
+              </p>
+              <p class="system-copy">
+                <strong>Solution:</strong> Webhook-driven system using Make.com, custom Apps Script, and OpenAI API that syncs events real-time, redacts private titles, and posts AI-digested daily briefs to Slack at 8:00 AM.
+              </p>
+            </div>
+            <div>
+              <div class="stack-pills" style="margin-bottom: 16px;">
+                <span class="stack-pill">Make.com</span>
+                <span class="stack-pill">Google Workspace APIs</span>
+                <span class="stack-pill">Apps Script</span>
+                <span class="stack-pill">OpenAI API</span>
+                <span class="stack-pill">Slack Webhooks</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-system-id="execsync">
+                View System Architecture
+                <i data-lucide="arrow-up-right" width="15" height="15" class="btn-icon-nudge"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- System 2 -->
+          <article class="glass-card specular-card system-card" data-tags="pipelines ops">
+            <div>
+              <div class="system-cat">E-Commerce Operational Automation</div>
+              <h3 class="system-title">E-Commerce Ops &amp; Inventory Alert Pipeline</h3>
+              <div class="system-metric-callout">
+                Prevented 14 inventory stockouts in Q4 • Automated 100% of weekly supplier PO generation
+              </div>
+              <p class="system-copy">
+                <strong>Problem:</strong> Shopify store owner relying on manual spreadsheet exports to track low-stock inventory, supplier reorders, and customer order anomaly alerts.
+              </p>
+              <p class="system-copy">
+                <strong>Solution:</strong> Automated data pipeline connecting Shopify GraphQL API to Google Sheets and Telegram Bot API. Fires instant fraud/bulk alerts, generates weekly vendor POs, and updates live stock dashboards.
+              </p>
+            </div>
+            <div>
+              <div class="stack-pills" style="margin-bottom: 16px;">
+                <span class="stack-pill">Shopify GraphQL API</span>
+                <span class="stack-pill">Python</span>
+                <span class="stack-pill">Google Sheets API</span>
+                <span class="stack-pill">Telegram Bot API</span>
+                <span class="stack-pill">Render Cron</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-system-id="ecommerce">
+                View System Architecture
+                <i data-lucide="arrow-up-right" width="15" height="15" class="btn-icon-nudge"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- System 3 -->
+          <article class="glass-card specular-card system-card" data-tags="ai">
+            <div>
+              <div class="system-cat">AI Support Agents &amp; Customer Experience</div>
+              <h3 class="system-title">AI-Powered Customer Support &amp; Escalation Engine</h3>
+              <div class="system-metric-callout">
+                Cut first-response time from 4 hours to 90 seconds • Boosted Trustpilot 4.7 → 4.76
+              </div>
+              <p class="system-copy">
+                <strong>Problem:</strong> Support queue flooded with repetitive tracking, refund, and FAQ tickets, slowing down high-priority escalation resolution times.
+              </p>
+              <p class="system-copy">
+                <strong>Solution:</strong> Intelligent AI ticket classifier and responder integrating Zendesk, OpenAI GPT-4o-mini, and a custom Pinecone Knowledge Base—drafting 65% of replies and auto-routing escalations.
+              </p>
+            </div>
+            <div>
+              <div class="stack-pills" style="margin-bottom: 16px;">
+                <span class="stack-pill">OpenAI GPT-4o</span>
+                <span class="stack-pill">Pinecone Vector DB</span>
+                <span class="stack-pill">Zendesk API</span>
+                <span class="stack-pill">Python</span>
+                <span class="stack-pill">Make.com</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-system-id="support">
+                View System Architecture
+                <i data-lucide="arrow-up-right" width="15" height="15" class="btn-icon-nudge"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- System 4 -->
+          <article class="glass-card specular-card system-card" data-tags="pipelines ops">
+            <div>
+              <div class="system-cat">Automated IP Protection &amp; Compliance</div>
+              <h3 class="system-title">Bustem IP Infringement Takedown Engine</h3>
+              <div class="system-metric-callout">
+                Executed 150+ automated takedowns with zero manual intervention across 12 countries
+              </div>
+              <p class="system-copy">
+                <strong>Problem:</strong> E-commerce brand facing hundreds of counterfeit listings across unauthorized online storefronts, requiring slow manual reporting.
+              </p>
+              <p class="system-copy">
+                <strong>Solution:</strong> Headless web scraping and auto-reporting engine that scans domain registries, extracts unauthorized usage, compiles legal DMCA takedown packages, and submits them via direct APIs.
+              </p>
+            </div>
+            <div>
+              <div class="stack-pills" style="margin-bottom: 16px;">
+                <span class="stack-pill">Python</span>
+                <span class="stack-pill">Playwright</span>
+                <span class="stack-pill">FastAPI</span>
+                <span class="stack-pill">PostgreSQL</span>
+                <span class="stack-pill">SendGrid API</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-system-id="bustem">
+                View System Architecture
+                <i data-lucide="arrow-up-right" width="15" height="15" class="btn-icon-nudge"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION D: Core Engineering Pillars -->
+      <section id="pillars" aria-labelledby="pillars-heading">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Capabilities</div>
+            <h2 id="pillars-heading" class="section-title">Core Engineering Pillars</h2>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="glass-card specular-card pillar-card">
+            <div class="pillar-icon"><i data-lucide="sparkles" width="20" height="20"></i></div>
+            <h3 class="pillar-title">AI &amp; Multi-Agent Systems Integration</h3>
+            <p class="pillar-desc">Custom GPT-4 / Claude integrations, RAG pipelines, fine-tuned prompts, autonomous agent routing, and resilient API wrapper development.</p>
+          </div>
+          <div class="glass-card specular-card pillar-card">
+            <div class="pillar-icon"><i data-lucide="workflow" width="20" height="20"></i></div>
+            <h3 class="pillar-title">Workflow &amp; Data Pipeline Automation</h3>
+            <p class="pillar-desc">End-to-end integration across Make.com, n8n, Zapier, Python, webhooks, REST/GraphQL APIs, and automated database syncs.</p>
+          </div>
+          <div class="glass-card specular-card pillar-card">
+            <div class="pillar-icon"><i data-lucide="piggy-bank" width="20" height="20"></i></div>
+            <h3 class="pillar-title">SaaS Cost Reduction &amp; Custom Tooling</h3>
+            <p class="pillar-desc">Replacing bloated monthly SaaS subscriptions with self-hosted scripts, Google Workspace Apps Script, and serverless cron jobs.</p>
+          </div>
+          <div class="glass-card specular-card pillar-card">
+            <div class="pillar-icon"><i data-lucide="git-branch" width="20" height="20"></i></div>
+            <h3 class="pillar-title">Operations &amp; SOP Systemization</h3>
+            <p class="pillar-desc">Converting messy, manual human workflows into bulletproof step-by-step logic, clear documentation, and automated error monitoring.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION E: Stack & Tech Ecosystem -->
+      <section id="stack" aria-labelledby="stack-heading">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Technical Ecosystem</div>
+            <h2 id="stack-heading" class="section-title">Stack &amp; Architecture</h2>
+          </div>
+        </div>
+
+        <div class="stack-grid">
+          <div class="glass-card specular-card stack-group">
+            <div class="stack-group-title">Automation Platform</div>
+            <div class="stack-pills">
+              <span class="stack-pill">Make.com</span>
+              <span class="stack-pill">n8n</span>
+              <span class="stack-pill">Zapier</span>
+              <span class="stack-pill">Google Apps Script</span>
+            </div>
+          </div>
+          <div class="glass-card specular-card stack-group">
+            <div class="stack-group-title">AI &amp; LLM Infra</div>
+            <div class="stack-pills">
+              <span class="stack-pill">OpenAI API</span>
+              <span class="stack-pill">Anthropic Claude API</span>
+              <span class="stack-pill">Pinecone</span>
+              <span class="stack-pill">LangChain</span>
+            </div>
+          </div>
+          <div class="glass-card specular-card stack-group">
+            <div class="stack-group-title">Languages &amp; Backend</div>
+            <div class="stack-pills">
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">JavaScript</span>
+              <span class="stack-pill">FastAPI</span>
+              <span class="stack-pill">REST / GraphQL</span>
+              <span class="stack-pill">Webhooks</span>
+            </div>
+          </div>
+          <div class="glass-card specular-card stack-group">
+            <div class="stack-group-title">Databases &amp; Tools</div>
+            <div class="stack-pills">
+              <span class="stack-pill">PostgreSQL</span>
+              <span class="stack-pill">Airtable</span>
+              <span class="stack-pill">Google Sheets</span>
+              <span class="stack-pill">Docker</span>
+              <span class="stack-pill">GitHub</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION F: Impact Metrics & Proof -->
+      <section id="impact" aria-labelledby="impact-heading">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Verified Outcomes</div>
+            <h2 id="impact-heading" class="section-title">Impact &amp; Proof</h2>
+          </div>
+        </div>
+
+        <div class="impact-grid">
+          <div class="glass-card specular-card impact-card">
+            <div class="impact-num">20+ Hrs/Wk</div>
+            <p class="impact-desc">Saved per client workflow implementation.</p>
+          </div>
+          <div class="glass-card specular-card impact-card">
+            <div class="impact-num">99.9%</div>
+            <p class="impact-desc">System uptime across deployed scripts and cron jobs.</p>
+          </div>
+          <div class="glass-card specular-card impact-card">
+            <div class="impact-num">$12,000+</div>
+            <p class="impact-desc">Direct SaaS licensing cost savings achieved for clients.</p>
+          </div>
+          <div class="glass-card specular-card impact-card">
+            <div class="impact-num">100%</div>
+            <p class="impact-desc">Code &amp; workflow ownership transferred—zero lock-in.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION G: Final CTA & Contact -->
+      <section id="contact" aria-labelledby="contact-heading">
+        <div class="glass-card specular-card cta-banner">
+          <div class="section-kicker">Zero-Friction Systems Audit</div>
+          <h2 id="contact-heading" class="cta-banner-title">
+            Ready to automate your operations and eliminate SaaS bloat?
+          </h2>
+          <p class="cta-banner-sub">
+            Book a direct 20-minute systems audit or reach out via your preferred channel—no multi-step forms, no gatekeepers.
+          </p>
+
+          <div>
+            <a href="https://calendar.app.google/1J6ZbnJsj2sQEoVB6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i data-lucide="calendar-check" width="17" height="17"></i>
+              Schedule a Free 20-Minute Systems Audit
+              <i data-lucide="arrow-right" width="16" height="16" class="btn-icon-nudge"></i>
+            </a>
+          </div>
+
+          <div class="contact-channels">
+            <!-- Email Reach with Gmail Web, Outlook Web, Default App & Copy -->
+            <div class="email-reach-wrap">
+              <button type="button" id="btnEmailReach" class="btn btn-ghost" aria-expanded="false" aria-haspopup="true">
+                <i data-lucide="mail" width="16" height="16"></i>
+                haroldjpcastro@gmail.com
+                <i data-lucide="chevron-up" width="14" height="14"></i>
+              </button>
+
+              <div id="emailMenu" class="email-menu" role="menu" aria-label="Email client options">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=haroldjpcastro@gmail.com&su=Automation%20%26%20Systems%20Inquiry" target="_blank" rel="noopener noreferrer" class="email-menu-item" role="menuitem">
+                  <i data-lucide="external-link" width="15" height="15"></i>
+                  Open in Gmail Web
+                </a>
+                <a href="https://outlook.live.com/mail/0/deeplink/compose?to=haroldjpcastro@gmail.com&subject=Automation%20%26%20Systems%20Inquiry" target="_blank" rel="noopener noreferrer" class="email-menu-item" role="menuitem">
+                  <i data-lucide="external-link" width="15" height="15"></i>
+                  Open in Outlook Web
+                </a>
+                <a href="mailto:haroldjpcastro@gmail.com?subject=Automation%20%26%20Systems%20Inquiry" class="email-menu-item" role="menuitem">
+                  <i data-lucide="send" width="15" height="15"></i>
+                  Default Mail App
+                </a>
+                <button type="button" id="btnCopyEmail" class="email-menu-item" role="menuitem">
+                  <i data-lucide="copy" width="15" height="15"></i>
+                  Copy Email Address
+                </button>
+              </div>
+            </div>
+
+            <a href="https://wa.me/message/6UUMRVIL2NJUH1" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <i data-lucide="message-circle" width="16" height="16" style="color: var(--emerald-bright);"></i>
+              WhatsApp Chat
+            </a>
+
+            <a href="https://www.linkedin.com/in/harold-castro-46335b302/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <i data-lucide="linkedin" width="16" height="16"></i>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>© <span id="copyrightYear">2026</span> Harold Castro. Built for performance, speed, and reliability.</span>
+        <span class="mono">haroldjpcastro@gmail.com</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Thumb-Zone Bar -->
+  <div class="mobile-thumb-bar" aria-label="Quick Contact Actions">
+    <a href="https://calendar.app.google/1J6ZbnJsj2sQEoVB6" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+      <i data-lucide="calendar" width="15" height="15"></i>
+      Book 20-Min Call
+    </a>
+    <a href="https://wa.me/message/6UUMRVIL2NJUH1" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" aria-label="WhatsApp Chat">
+      <i data-lucide="message-circle" width="16" height="16" style="color: var(--emerald-bright);"></i>
+    </a>
+    <a href="#contact" class="btn btn-ghost btn-sm" aria-label="Email Options">
+      <i data-lucide="mail" width="16" height="16"></i>
+    </a>
+  </div>
+
+  <!-- System Architecture Modal -->
+  <div id="archModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div id="modalCat" class="system-cat"></div>
+          <h3 id="modalTitle" class="system-title" style="margin-bottom: 0;"></h3>
+        </div>
+        <button type="button" id="btnCloseModal" class="btn btn-icon-only" aria-label="Close architecture modal">
+          <i data-lucide="x" width="17" height="17"></i>
+        </button>
+      </div>
+
+      <div id="modalImpact" class="system-metric-callout"></div>
+
+      <div class="arch-flow" id="modalFlow"></div>
+
+      <div id="modalStack" class="stack-pills" style="margin-bottom: 18px;"></div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;">
+        <button type="button" id="btnModalCloseBottom" class="btn btn-ghost btn-sm">Close</button>
+        <a href="https://calendar.app.google/1J6ZbnJsj2sQEoVB6" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Book Similar Build
+          <i data-lucide="arrow-right" width="15" height="15"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 1. Auto-updating Copyright Year
+    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+
+    // 2. System-Default Theme Engine (System -> Dark -> Light)
+    const THEME_MODES = ['system', 'dark', 'light'];
+    const sysMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    let themeMode = 'system';
+    try {
+      const saved = localStorage.getItem('app_theme');
+      if (THEME_MODES.includes(saved)) themeMode = saved;
+    } catch (_) {}
+
+    const btnTheme = document.getElementById('btnTheme');
+    const THEME_ICONS = { system: 'monitor', dark: 'moon', light: 'sun' };
+    const THEME_LABELS = { system: 'Theme: System', dark: 'Theme: Dark', light: 'Theme: Light' };
+
+    function applyTheme(mode) {
+      themeMode = mode;
+      const resolved = mode === 'system' ? (sysMedia && sysMedia.matches ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+
+      if (btnTheme) {
+        btnTheme.setAttribute('title', THEME_LABELS[mode]);
+        btnTheme.setAttribute('aria-label', THEME_LABELS[mode] + ' (click to cycle)');
+        btnTheme.innerHTML = `<i data-lucide="${THEME_ICONS[mode]}" width="16" height="16"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      try { localStorage.setItem('app_theme', mode); } catch (_) {}
+    }
+
+    if (btnTheme) {
+      btnTheme.addEventListener('click', () => {
+        const next = THEME_MODES[(THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length];
+        applyTheme(next);
+      });
+    }
+
+    if (sysMedia && sysMedia.addEventListener) {
+      sysMedia.addEventListener('change', () => {
+        if (themeMode === 'system') applyTheme('system');
+      });
+    }
+    applyTheme(themeMode);
+
+    // 3. Mobile Drawer Toggle
+    const btnMobileMenu = document.getElementById('btnMobileMenu');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    if (btnMobileMenu && mobileDrawer) {
+      btnMobileMenu.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        btnMobileMenu.setAttribute('aria-expanded', String(isOpen));
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      });
+      mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          btnMobileMenu.setAttribute('aria-expanded', 'false');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+        });
+      });
+    }
+
+    // 4. Cursor-Tracked Specular Spotlight
+    document.querySelectorAll('.specular-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 5. Systems Filter Tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const systemCards = document.querySelectorAll('.system-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        systemCards.forEach(card => {
+          const tags = (card.getAttribute('data-tags') || '').split(' ');
+          if (filter === 'all' || tags.includes(filter)) {
+            card.classList.remove('hidden-card');
+          } else {
+            card.classList.add('hidden-card');
+          }
+        });
+      });
+    });
+
+    // 6. System Architecture Modal
+    const SYSTEMS_DATA = {
+      execsync: {
+        cat: 'Executive Productivity & Workflow Automation',
+        title: 'ExecSync — Automated Multi-Calendar & Task Orchestrator',
+        impact: 'Reduced daily admin setup time from 45 mins to 0 mins • 100% calendar sync accuracy over 8+ months.',
+        triggers: ['3x Google Workspace Calendar Webhooks', 'Notion Task DB updates', '8:00 AM daily cron trigger'],
+        logic: ['Deduplicate & redact private event titles', 'Cross-sync availability blocks in real time', 'OpenAI API summarizes priorities & blockers'],
+        outputs: ['Zero double-bookings across calendars', '8:00 AM AI executive brief posted to Slack', 'Automated follow-up task creation'],
+        stack: ['Make.com', 'Google Workspace APIs', 'Apps Script', 'OpenAI API', 'Slack Webhooks']
+      },
+      ecommerce: {
+        cat: 'E-Commerce Operational Automation',
+        title: 'E-Commerce Ops & Inventory Alert Pipeline',
+        impact: 'Prevented 14 inventory stockouts in Q4 • Automated 100% of weekly supplier PO generation.',
+        triggers: ['Shopify GraphQL order & inventory webhooks', 'Weekly Monday 6:00 AM Render.com cron'],
+        logic: ['Evaluate SKU velocity & reorder thresholds', 'Detect bulk/fraud order anomalies in Python', 'Group low-stock SKUs by vendor'],
+        outputs: ['Instant Telegram Bot fraud/stock alerts', 'Auto-generated vendor Purchase Orders', 'Live Google Sheets inventory dashboard'],
+        stack: ['Shopify GraphQL API', 'Python', 'Google Sheets API', 'Telegram Bot API', 'Render Cron']
+      },
+      support: {
+        cat: 'AI Support Agents & Customer Experience',
+        title: 'AI-Powered Customer Support & Escalation Engine',
+        impact: 'Cut average first-response time from 4 hours to 90 seconds • Boosted Trustpilot 4.7 → 4.76.',
+        triggers: ['New Zendesk ticket webhook', 'Order & tracking status payload'],
+        logic: ['Classify intent & urgency via GPT-4o-mini', 'Retrieve grounded policy context from Pinecone', 'Route complex/high-risk tickets to human queue'],
+        outputs: ['65% of tickets auto-drafted accurately', 'High-priority escalations auto-tagged', '90-second average first-response time'],
+        stack: ['OpenAI GPT-4o', 'Pinecone Vector DB', 'Zendesk API', 'Python', 'Make.com']
+      },
+      bustem: {
+        cat: 'Automated IP Protection & Compliance',
+        title: 'Bustem IP Infringement Takedown Engine',
+        impact: 'Executed 150+ automated takedowns with zero manual intervention across 12 countries.',
+        triggers: ['Scheduled domain & marketplace registry scan', 'Brand asset fingerprint match'],
+        logic: ['Playwright headless crawl & evidence capture', 'Store infringement logs in PostgreSQL', 'Assemble legal DMCA takedown package via FastAPI'],
+        outputs: ['Direct API & SendGrid takedown submissions', '150+ counterfeit listings removed', 'Full compliance audit trail'],
+        stack: ['Python', 'Playwright', 'FastAPI', 'PostgreSQL', 'SendGrid API']
+      }
+    };
+
+    const archModal = document.getElementById('archModal');
+    const modalCat = document.getElementById('modalCat');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImpact = document.getElementById('modalImpact');
+    const modalFlow = document.getElementById('modalFlow');
+    const modalStack = document.getElementById('modalStack');
+
+    function openArchModal(id) {
+      const data = SYSTEMS_DATA[id];
+      if (!data) return;
+      modalCat.textContent = data.cat;
+      modalTitle.textContent = data.title;
+      modalImpact.textContent = data.impact;
+      modalFlow.innerHTML = `
+        <div class="arch-step">
+          <div class="arch-step-label">1. Trigger Inputs</div>
+          <ul>${data.triggers.map(t => `<li>${t}</li>`).join('')}</ul>
+        </div>
+        <div class="arch-step">
+          <div class="arch-step-label">2. Logic &amp; Routing</div>
+          <ul>${data.logic.map(l => `<li>${l}</li>`).join('')}</ul>
+        </div>
+        <div class="arch-step">
+          <div class="arch-step-label">3. Output Actions</div>
+          <ul>${data.outputs.map(o => `<li>${o}</li>`).join('')}</ul>
+        </div>
+      `;
+      modalStack.innerHTML = data.stack.map(s => `<span class="stack-pill">${s}</span>`).join('');
+      archModal.classList.add('open');
+      document.getElementById('btnCloseModal').focus();
+    }
+
+    function closeArchModal() {
+      archModal.classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-system-id]').forEach(btn => {
+      btn.addEventListener('click', () => openArchModal(btn.getAttribute('data-system-id')));
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', closeArchModal);
+    document.getElementById('btnModalCloseBottom').addEventListener('click', closeArchModal);
+    archModal.addEventListener('click', (e) => {
+      if (e.target === archModal) closeArchModal();
+    });
+
+    // 7. Email Reach Menu & Copy Toast
+    const btnEmailReach = document.getElementById('btnEmailReach');
+    const emailMenu = document.getElementById('emailMenu');
+    const btnCopyEmail = document.getElementById('btnCopyEmail');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    if (btnEmailReach && emailMenu) {
+      btnEmailReach.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = emailMenu.classList.toggle('open');
+        btnEmailReach.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', (e) => {
+        if (!emailMenu.contains(e.target) && e.target !== btnEmailReach) {
+          emailMenu.classList.remove('open');
+          btnEmailReach.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    if (btnCopyEmail) {
+      btnCopyEmail.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('haroldjpcastro@gmail.com');
+          showToast('Copied haroldjpcastro@gmail.com');
+        } catch (_) {
+          showToast('Email: haroldjpcastro@gmail.com');
+        }
+        emailMenu.classList.remove('open');
+        btnEmailReach.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeArchModal();
+        if (emailMenu) {
+          emailMenu.classList.remove('open');
+          btnEmailReach.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+
+    // Initial Lucide icons render
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
