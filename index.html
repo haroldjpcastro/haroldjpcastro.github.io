@@ -6,6 +6,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+    })();
+  </script>
 
   <title>Harold Castro — AI Automation Systems Engineer &amp; Technical Operations Architect</title>
   <meta name="description" content="Harold Castro architects full-stack AI automation pipelines, multi-agent systems, and zero-SaaS-bloat operational infrastructure—cutting manual handoffs from 98% to 22% and saving teams 20+ hrs/week and $12K+/yr.">
@@ -175,6 +189,8 @@
     html, body {
       margin: 0;
       padding: 0;
+      min-height: 100%;
+      min-height: 100dvh;
       overflow-x: clip;
       background-color: var(--bg-base);
       color: var(--text-main);
@@ -188,7 +204,7 @@
     /* Ambient Cinema Backdrop */
     .ambient-backdrop {
       position: fixed;
-      inset: 0;
+      inset: -80px 0;
       z-index: 0;
       pointer-events: none;
       background:
