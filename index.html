@@ -322,16 +322,24 @@
       font-feature-settings: "tnum" 1;
     }
 
-    /* Frosted Sticky Topbar */
+    /* Frosted Sticky Topbar — Safari 26 Liquid Glass fix: keep sticky wrapper free of backdrop-filter; isolate blur onto child .topbar-glass */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
       padding-top: env(safe-area-inset-top, 0px);
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .topbar-glass {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background: var(--bg-topbar);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--glass-border);
     }
 
     .topbar-inner {
@@ -1157,33 +1165,55 @@
       .site-footer { padding-bottom: 36px; }
     }
 
-    /* Sticky Mobile Bottom CTA Dock (Thumb Zone, floating pill so it doesn't double-bar Safari) */
+    /* Sticky Mobile Bottom CTA Dock (Thumb Zone, cinematic spring-scale + display:none when inactive for Safari 26) */
     .mobile-thumb-bar {
       position: fixed;
       bottom: calc(10px + env(safe-area-inset-bottom, 0px));
       left: max(14px, env(safe-area-inset-left, 0px));
       right: max(14px, env(safe-area-inset-right, 0px));
       z-index: 45;
-      display: flex;
+      display: none;
       align-items: center;
       gap: 8px;
       padding: 8px;
       border-radius: 999px;
-      background: var(--bg-topbar);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--glass-border-light);
       box-shadow: var(--card-shadow), var(--specular-edge);
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(24px) scale(0.94);
+      filter: blur(6px);
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s var(--ease-spring);
+      transition:
+        opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    .mobile-thumb-bar.is-mounted {
+      display: flex;
     }
 
     .mobile-thumb-bar.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+      filter: blur(0);
       pointer-events: auto;
+    }
+
+    .thumb-bar-glass {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      background: rgba(11, 20, 16, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    html[data-theme="light"] .thumb-bar-glass {
+      background: rgba(255, 255, 255, 0.90);
     }
 
     @media (min-width: 768px) {
@@ -1306,6 +1336,7 @@
   <div class="page-shell">
     <!-- SECTION A: Sticky Frosted Topbar -->
     <header class="topbar">
+      <div class="topbar-glass" aria-hidden="true"></div>
       <div class="topbar-inner">
         <a href="#top" class="brand-lockup">
           <span class="brand-title">HAROLD CASTRO <span class="brand-role">// OPS &amp; AI ARCHITECT</span></span>
@@ -1940,6 +1971,7 @@
 
   <!-- Mobile Thumb-Zone Bar -->
   <div class="mobile-thumb-bar" aria-label="Quick Contact Actions">
+    <div class="thumb-bar-glass" aria-hidden="true"></div>
     <a href="https://calendar.app.google/Z6vzmry7MRRgpvzPA" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
       <i data-lucide="calendar" width="15" height="15"></i>
       Book 30-Min Call
@@ -2012,11 +2044,27 @@
         btnTheme.setAttribute('title', THEME_LABELS[mode]);
         btnTheme.setAttribute('aria-label', THEME_LABELS[mode] + ' (click to cycle)');
         btnTheme.innerHTML = `<i data-lucide="${THEME_ICONS[mode]}" width="16" height="16"></i>`;
-        // 8. Show mobile thumb dock only after scrolling past hero CTAs
+        // 8. Cinematic spring-scale mobile thumb dock (display:none when inactive for Safari 26 tinting)
     const mobileThumbBar = document.querySelector('.mobile-thumb-bar');
     if (mobileThumbBar) {
+      let thumbHideTimer = null;
+      let thumbShown = false;
       const toggleThumbBar = () => {
-        mobileThumbBar.classList.toggle('visible', window.scrollY > 260);
+        const shouldShow = window.scrollY > 260;
+        if (shouldShow === thumbShown) return;
+        thumbShown = shouldShow;
+        clearTimeout(thumbHideTimer);
+        if (shouldShow) {
+          mobileThumbBar.classList.add('is-mounted');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => mobileThumbBar.classList.add('visible'));
+          });
+        } else {
+          mobileThumbBar.classList.remove('visible');
+          thumbHideTimer = setTimeout(() => {
+            if (!thumbShown) mobileThumbBar.classList.remove('is-mounted');
+          }, 480);
+        }
       };
       window.addEventListener('scroll', toggleThumbBar, { passive: true });
       toggleThumbBar();
@@ -2267,11 +2315,27 @@
       }
     });
 
-    // 8. Show mobile thumb dock only after scrolling past hero CTAs
+    // 8. Cinematic spring-scale mobile thumb dock (display:none when inactive for Safari 26 tinting)
     const mobileThumbBar = document.querySelector('.mobile-thumb-bar');
     if (mobileThumbBar) {
+      let thumbHideTimer = null;
+      let thumbShown = false;
       const toggleThumbBar = () => {
-        mobileThumbBar.classList.toggle('visible', window.scrollY > 260);
+        const shouldShow = window.scrollY > 260;
+        if (shouldShow === thumbShown) return;
+        thumbShown = shouldShow;
+        clearTimeout(thumbHideTimer);
+        if (shouldShow) {
+          mobileThumbBar.classList.add('is-mounted');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => mobileThumbBar.classList.add('visible'));
+          });
+        } else {
+          mobileThumbBar.classList.remove('visible');
+          thumbHideTimer = setTimeout(() => {
+            if (!thumbShown) mobileThumbBar.classList.remove('is-mounted');
+          }, 480);
+        }
       };
       window.addEventListener('scroll', toggleThumbBar, { passive: true });
       toggleThumbBar();
