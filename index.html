@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <meta name="theme-color" content="#0B1410" id="metaThemeColor">
   <script>
     (function () {
       var mode = 'system';
@@ -17,7 +17,7 @@
       var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
       document.documentElement.setAttribute('data-theme', resolved);
       var meta = document.getElementById('metaThemeColor');
-      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#0B1410');
     })();
   </script>
 
@@ -1157,21 +1157,33 @@
       .site-footer { padding-bottom: 36px; }
     }
 
-    /* Sticky Mobile Bottom CTA Bar (Thumb Zone) */
+    /* Sticky Mobile Bottom CTA Dock (Thumb Zone, floating pill so it doesn't double-bar Safari) */
     .mobile-thumb-bar {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      left: max(14px, env(safe-area-inset-left, 0px));
+      right: max(14px, env(safe-area-inset-right, 0px));
       z-index: 45;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      padding: 8px;
+      border-radius: 999px;
       background: var(--bg-topbar);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--glass-border);
+      border: 1px solid var(--glass-border-light);
+      box-shadow: var(--card-shadow), var(--specular-edge);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .mobile-thumb-bar.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
 
     @media (min-width: 768px) {
@@ -1994,13 +2006,23 @@
       const resolved = mode === 'system' ? (sysMedia && sysMedia.matches ? 'light' : 'dark') : mode;
       document.documentElement.setAttribute('data-theme', resolved);
       const metaTheme = document.getElementById('metaThemeColor');
-      if (metaTheme) metaTheme.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+      if (metaTheme) metaTheme.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#0B1410');
 
       if (btnTheme) {
         btnTheme.setAttribute('title', THEME_LABELS[mode]);
         btnTheme.setAttribute('aria-label', THEME_LABELS[mode] + ' (click to cycle)');
         btnTheme.innerHTML = `<i data-lucide="${THEME_ICONS[mode]}" width="16" height="16"></i>`;
-        if (window.lucide) lucide.createIcons();
+        // 8. Show mobile thumb dock only after scrolling past hero CTAs
+    const mobileThumbBar = document.querySelector('.mobile-thumb-bar');
+    if (mobileThumbBar) {
+      const toggleThumbBar = () => {
+        mobileThumbBar.classList.toggle('visible', window.scrollY > 260);
+      };
+      window.addEventListener('scroll', toggleThumbBar, { passive: true });
+      toggleThumbBar();
+    }
+
+    if (window.lucide) lucide.createIcons();
       }
       try { localStorage.setItem('app_theme', mode); } catch (_) {}
     }
@@ -2244,6 +2266,16 @@
         }
       }
     });
+
+    // 8. Show mobile thumb dock only after scrolling past hero CTAs
+    const mobileThumbBar = document.querySelector('.mobile-thumb-bar');
+    if (mobileThumbBar) {
+      const toggleThumbBar = () => {
+        mobileThumbBar.classList.toggle('visible', window.scrollY > 260);
+      };
+      window.addEventListener('scroll', toggleThumbBar, { passive: true });
+      toggleThumbBar();
+    }
 
     if (window.lucide) lucide.createIcons();
   </script>
