@@ -1217,7 +1217,8 @@
     }
 
     @media (min-width: 768px) {
-      .mobile-thumb-bar { display: none; }
+      .mobile-thumb-bar,
+      .mobile-thumb-bar.is-mounted { display: none !important; }
     }
 
     .mobile-thumb-bar .btn-primary { flex: 1; }
@@ -2044,33 +2045,7 @@
         btnTheme.setAttribute('title', THEME_LABELS[mode]);
         btnTheme.setAttribute('aria-label', THEME_LABELS[mode] + ' (click to cycle)');
         btnTheme.innerHTML = `<i data-lucide="${THEME_ICONS[mode]}" width="16" height="16"></i>`;
-        // 8. Cinematic spring-scale mobile thumb dock (display:none when inactive for Safari 26 tinting)
-    const mobileThumbBar = document.querySelector('.mobile-thumb-bar');
-    if (mobileThumbBar) {
-      let thumbHideTimer = null;
-      let thumbShown = false;
-      const toggleThumbBar = () => {
-        const shouldShow = window.scrollY > 260;
-        if (shouldShow === thumbShown) return;
-        thumbShown = shouldShow;
-        clearTimeout(thumbHideTimer);
-        if (shouldShow) {
-          mobileThumbBar.classList.add('is-mounted');
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => mobileThumbBar.classList.add('visible'));
-          });
-        } else {
-          mobileThumbBar.classList.remove('visible');
-          thumbHideTimer = setTimeout(() => {
-            if (!thumbShown) mobileThumbBar.classList.remove('is-mounted');
-          }, 480);
-        }
-      };
-      window.addEventListener('scroll', toggleThumbBar, { passive: true });
-      toggleThumbBar();
-    }
-
-    if (window.lucide) lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
       }
       try { localStorage.setItem('app_theme', mode); } catch (_) {}
     }
@@ -2321,7 +2296,7 @@
       let thumbHideTimer = null;
       let thumbShown = false;
       const toggleThumbBar = () => {
-        const shouldShow = window.scrollY > 260;
+        const shouldShow = window.innerWidth < 768 && window.scrollY > 260;
         if (shouldShow === thumbShown) return;
         thumbShown = shouldShow;
         clearTimeout(thumbHideTimer);
@@ -2338,6 +2313,7 @@
         }
       };
       window.addEventListener('scroll', toggleThumbBar, { passive: true });
+      window.addEventListener('resize', toggleThumbBar, { passive: true });
       toggleThumbBar();
     }
 
