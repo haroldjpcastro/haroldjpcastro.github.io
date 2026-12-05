@@ -332,6 +332,12 @@
       user-select: none;
     }
     .btn:active { transform: scale(0.98); }
+    .modal-close-btn {
+      min-width: 36px;
+      min-height: 36px;
+      flex-shrink: 0;
+    }
+    .modal-close-btn:active { transform: none; }
     .btn-wrap {
       white-space: normal;
       text-align: center;
@@ -463,7 +469,7 @@
       text-align: left;
     }
     table.audit-table th {
-      padding: 11px 12px;
+      padding: 10px 9px;
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
@@ -474,7 +480,7 @@
       white-space: nowrap;
     }
     table.audit-table td {
-      padding: 11px 12px;
+      padding: 10px 9px;
       border-bottom: 1px solid var(--glass-border);
       vertical-align: middle;
     }
@@ -965,9 +971,9 @@
           </div>
 
           <!-- Filter Controls -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+          <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2.5 mb-4">
             <div class="field">
-              <input id="filterSearch" type="search" placeholder="Search Order ID, SKU, or finding...">
+              <input id="filterSearch" type="search" placeholder="Search Order, SKU, finding...">
             </div>
             <div class="field">
               <select id="filterCategory">
@@ -1056,8 +1062,8 @@
           <h3 id="qbrModalTitle" class="font-display text-lg font-bold" style="color: var(--text-main);">Formal QBR Dispute Package</h3>
           <p class="text-xs" style="color: var(--text-muted);">Ready-to-send MSA discrepancy notice with exact dollar deltas</p>
         </div>
-        <button id="btnCloseQbr" type="button" class="btn btn-ghost px-2.5 py-1.5 text-xs" aria-label="Close modal">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <button id="btnCloseQbr" type="button" class="btn btn-ghost modal-close-btn p-2 text-xs" aria-label="Close modal">
+          <svg class="pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <textarea id="qbrMemoText" rows="16" class="font-mono-num text-xs leading-relaxed mb-4" readonly></textarea>
@@ -1073,8 +1079,8 @@
     <div class="modal-card">
       <div class="flex items-center justify-between gap-3 mb-3">
         <h3 id="rowModalTitle" class="font-display text-base font-bold" style="color: var(--text-main);">Deterministic Audit Trace</h3>
-        <button id="btnCloseRowModal" type="button" class="btn btn-ghost px-2.5 py-1.5 text-xs" aria-label="Close modal">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <button id="btnCloseRowModal" type="button" class="btn btn-ghost modal-close-btn p-2 text-xs" aria-label="Close modal">
+          <svg class="pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div id="rowModalBody" class="space-y-3 text-xs"></div>
@@ -1628,7 +1634,8 @@
       function renderTelemetry() {
         const s = state.summary;
         document.getElementById('metricBilled').textContent = fmtMoney(s.billed);
-        document.getElementById('metricRowsCount').textContent = `${state.auditResults.length} line items audited`;
+        const rowCount = state.auditResults.length;
+        document.getElementById('metricRowsCount').textContent = `${rowCount} ${rowCount === 1 ? 'line item' : 'line items'} audited`;
         document.getElementById('metricExpected').textContent = fmtMoney(s.expected);
         document.getElementById('metricVariance').textContent = fmtMoney(s.variance);
         document.getElementById('metricVariancePct').textContent = `${s.variancePct.toFixed(2)}% overbilling`;
@@ -1699,7 +1706,7 @@
             <td class="font-mono-num whitespace-nowrap" style="color: var(--text-secondary);">${fmtMoney(r.expected)}</td>
             <td class="font-mono-num font-bold whitespace-nowrap" style="color: ${r.variance > 0.01 ? 'var(--accent-rose)' : 'var(--emerald-bright)'};">${fmtMoney(r.variance)}</td>
             <td><span class="badge ${severityBadgeClass(r.severity)}">${escapeHtml(r.severity)}</span></td>
-            <td class="max-w-xs truncate" title="${escapeHtml(r.finding)}" style="color: var(--text-muted);">${escapeHtml(r.finding)}</td>
+            <td class="min-w-[170px] max-w-[300px] whitespace-normal leading-snug" style="color: var(--text-muted);">${escapeHtml(r.finding)}</td>
           </tr>
         `).join('');
 
@@ -1897,8 +1904,10 @@
               showToast('No rows found in CSV file.');
               return;
             }
+            document.getElementById('pasteContainer').classList.add('hidden');
+            document.getElementById('pasteTextarea').value = '';
             ingestParsedData(res.data, res.meta.fields || Object.keys(res.data[0]));
-            showToast(`Audited ${res.data.length} rows locally (Zero network transfer).`);
+            showToast(`Audited ${res.data.length} ${res.data.length === 1 ? 'row' : 'rows'} locally (Zero network transfer).`);
           }
         });
       }
@@ -2044,6 +2053,8 @@
        * 10. EVENT WIRING & INITIALIZATION
        * ========================================================= */
       document.getElementById('btnLoadSample').addEventListener('click', () => {
+        document.getElementById('pasteContainer').classList.add('hidden');
+        document.getElementById('pasteTextarea').value = '';
         const sampleRows = buildSyntheticSampleRows();
         const headerSet = new Set();
         sampleRows.forEach(r => Object.keys(r).forEach(k => headerSet.add(k)));
@@ -2075,7 +2086,7 @@
         const res = Papa.parse(raw, { header: true, skipEmptyLines: true });
         if (res.data && res.data.length) {
           ingestParsedData(res.data, res.meta.fields || Object.keys(res.data[0]), 'Pasted Table');
-          showToast(`Parsed ${res.data.length} pasted rows.`);
+          showToast(`Parsed ${res.data.length} pasted ${res.data.length === 1 ? 'row' : 'rows'}.`);
         }
       });
 
@@ -2119,7 +2130,10 @@
 
       document.getElementById('btnOpenQbr').addEventListener('click', openQbrModal);
       document.getElementById('btnQbrTop').addEventListener('click', openQbrModal);
-      document.getElementById('btnCloseQbr').addEventListener('click', () => document.getElementById('qbrModal').classList.remove('is-open'));
+      document.getElementById('btnCloseQbr').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('qbrModal').classList.remove('is-open');
+      });
       document.getElementById('qbrModal').addEventListener('click', (e) => {
         if (e.target.id === 'qbrModal') e.currentTarget.classList.remove('is-open');
       });
@@ -2139,9 +2153,18 @@
       document.getElementById('btnExportCsv').addEventListener('click', exportVarianceCsv);
       document.getElementById('btnDownloadCsvFromModal').addEventListener('click', exportVarianceCsv);
 
-      document.getElementById('btnCloseRowModal').addEventListener('click', () => document.getElementById('rowModal').classList.remove('is-open'));
+      document.getElementById('btnCloseRowModal').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('rowModal').classList.remove('is-open');
+      });
       document.getElementById('rowModal').addEventListener('click', (e) => {
         if (e.target.id === 'rowModal') e.currentTarget.classList.remove('is-open');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('qbrModal').classList.remove('is-open');
+          document.getElementById('rowModal').classList.remove('is-open');
+        }
       });
 
       /* Mobile Thumb Dock scroll reveal */
