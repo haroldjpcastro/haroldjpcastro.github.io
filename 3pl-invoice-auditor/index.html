@@ -549,7 +549,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
+      z-index: 100;
       background: rgba(2, 6, 4, 0.72);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -1062,7 +1062,7 @@
           <h3 id="qbrModalTitle" class="font-display text-lg font-bold" style="color: var(--text-main);">Formal QBR Dispute Package</h3>
           <p class="text-xs" style="color: var(--text-muted);">Ready-to-send MSA discrepancy notice with exact dollar deltas</p>
         </div>
-        <button id="btnCloseQbr" type="button" class="btn btn-ghost modal-close-btn p-2 text-xs" aria-label="Close modal">
+        <button id="btnCloseQbr" type="button" class="btn btn-ghost modal-close-btn p-2 text-xs" aria-label="Close QBR Dispute Brief">
           <svg class="pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -1079,7 +1079,7 @@
     <div class="modal-card">
       <div class="flex items-center justify-between gap-3 mb-3">
         <h3 id="rowModalTitle" class="font-display text-base font-bold" style="color: var(--text-main);">Deterministic Audit Trace</h3>
-        <button id="btnCloseRowModal" type="button" class="btn btn-ghost modal-close-btn p-2 text-xs" aria-label="Close modal">
+        <button id="btnCloseRowModal" type="button" class="btn btn-ghost modal-close-btn p-2 text-xs" aria-label="Close Deterministic Audit Trace">
           <svg class="pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -1694,7 +1694,7 @@
 
         if (!visible.length) {
           tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-sm" style="color: var(--text-muted);">No rows match the current filter criteria.</td></tr>';
-          document.getElementById('ledgerShowingText').textContent = `Showing 0 of ${state.auditResults.length} rows`;
+          document.getElementById('ledgerShowingText').textContent = `Showing 0 of ${state.auditResults.length} ${state.auditResults.length === 1 ? 'row' : 'rows'}`;
           return;
         }
 
@@ -1710,7 +1710,7 @@
           </tr>
         `).join('');
 
-        document.getElementById('ledgerShowingText').textContent = `Showing ${visible.length} of ${filtered.length} matching rows (${state.auditResults.length} total)`;
+        document.getElementById('ledgerShowingText').textContent = `Showing ${visible.length} of ${filtered.length} matching ${filtered.length === 1 ? 'row' : 'rows'} (${state.auditResults.length} total)`;
 
         tbody.querySelectorAll('tr[data-row-idx]').forEach(tr => {
           tr.addEventListener('click', () => {
@@ -2010,6 +2010,7 @@
       function openQbrModal() {
         document.getElementById('qbrMemoText').value = generateQbrMemo();
         document.getElementById('qbrModal').classList.add('is-open');
+        requestAnimationFrame(() => document.getElementById('btnCloseQbr').focus({ preventScroll: true }));
       }
 
       function openRowModal(item) {
@@ -2038,6 +2039,7 @@
           <div class="subcard p-3">${inputsHtml}</div>
         `;
         document.getElementById('rowModal').classList.add('is-open');
+        requestAnimationFrame(() => document.getElementById('btnCloseRowModal').focus({ preventScroll: true }));
       }
 
       let toastTimer = null;
