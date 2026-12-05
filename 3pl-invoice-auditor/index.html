@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <title>3PL Invoice &amp; Rate-Card Variance Auditor</title>
+
+  <!-- Pre-paint Theme Engine (System -> Dark -> Light) -->
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      var bgHex = resolved === 'light' ? '#F3F7F5' : '#060A08';
+      var html = document.documentElement;
+      html.setAttribute('data-theme', resolved);
+      html.style.backgroundColor = bgHex;
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', bgHex);
+    })();
+  </script>
+
+  <!-- Typography Engine -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS & PapaParse CDNs -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #060A08;
+      --bg-elevated: #0B120F;
+      --bg-surface: rgba(13, 22, 18, 0.78);
+      --bg-surface-hover: rgba(19, 33, 27, 0.90);
+      --bg-subcard: rgba(16, 28, 23, 0.72);
+      --bg-input: rgba(8, 14, 11, 0.88);
+      --bg-topbar: rgba(8, 13, 11, 0.72);
+
+      --glass-border: rgba(167, 243, 208, 0.10);
+      --glass-border-light: rgba(110, 231, 183, 0.24);
+      --specular-edge: inset 0 1px 0 0 rgba(209, 250, 229, 0.14);
+
+      --emerald-deep: #064E3B;
+      --emerald-primary: #059669;
+      --emerald-bright: #10B981;
+      --emerald-glow: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+
+      --accent-teal: #2DD4BF;
+      --accent-amber: #F59E0B;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-rose: #F43F5E;
+      --accent-rose-soft: rgba(244, 63, 94, 0.14);
+
+      --text-main: #F4FBF7;
+      --text-secondary: #D1FAE5;
+      --text-muted: #94A89E;
+      --text-dim: #647A6F;
+
+      --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #D1FAE5 55%, #6EE7B7 100%);
+      --title-muted-ink: #86A396;
+      --btn-primary-bg: linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%);
+      --btn-primary-hover: linear-gradient(135deg, #34D399 0%, #10B981 50%, #059669 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(16, 185, 129, 0.07) 0%, transparent 55%);
+      --ambient-glow-1: rgba(5, 150, 105, 0.18);
+      --ambient-glow-2: rgba(13, 148, 136, 0.12);
+
+      --card-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(52, 211, 153, 0.18);
+      --btn-shadow: 0 4px 16px -2px rgba(5, 150, 105, 0.42), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    html[data-theme="light"], body[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #F3F7F5;
+      --bg-elevated: #FFFFFF;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-hover: rgba(236, 253, 245, 0.75);
+      --bg-subcard: #EDF3F0;
+      --bg-input: #FFFFFF;
+      --bg-topbar: rgba(255, 255, 255, 0.78);
+
+      --glass-border: rgba(6, 78, 59, 0.10);
+      --glass-border-light: rgba(5, 150, 105, 0.28);
+      --specular-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+
+      --emerald-primary: #047857;
+      --emerald-bright: #059669;
+      --emerald-glow: #10B981;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+
+      --accent-amber: #D97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-rose: #E11D48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.10);
+
+      --text-main: #0B1913;
+      --text-secondary: #065F46;
+      --text-muted: #465B51;
+      --text-dim: #6B7F75;
+
+      --title-gradient: linear-gradient(135deg, #06281E 0%, #065F46 60%, #059669 100%);
+      --title-muted-ink: #5A7166;
+      --btn-primary-bg: linear-gradient(135deg, #059669 0%, #047857 55%, #064E3B 100%);
+      --btn-primary-hover: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(5, 150, 105, 0.05) 0%, transparent 58%);
+      --ambient-glow-1: rgba(16, 185, 129, 0.10);
+      --ambient-glow-2: rgba(13, 148, 136, 0.07);
+
+      --card-shadow: 0 14px 34px -14px rgba(6, 40, 30, 0.10), 0 2px 6px -1px rgba(6, 40, 30, 0.05);
+      --card-shadow-hover: 0 20px 42px -12px rgba(6, 78, 59, 0.15), 0 0 0 1px rgba(5, 150, 105, 0.22);
+      --btn-shadow: 0 4px 14px -2px rgba(4, 120, 87, 0.30), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      min-height: 100dvh;
+      overflow-x: clip;
+      max-width: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.011em;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Ambient Cinema Backdrop */
+    .ambient-backdrop {
+      position: fixed;
+      inset: -80px 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-backdrop::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: -10%;
+      width: 65%;
+      height: 520px;
+      background: radial-gradient(ellipse at center, var(--ambient-glow-1) 0%, transparent 70%);
+      filter: blur(48px);
+    }
+    .ambient-backdrop::after {
+      content: "";
+      position: absolute;
+      bottom: -100px;
+      right: -10%;
+      width: 60%;
+      height: 480px;
+      background: radial-gradient(ellipse at center, var(--ambient-glow-2) 0%, transparent 70%);
+      filter: blur(54px);
+    }
+
+    /* Frosted Sticky Topbar (Safari 26 Liquid Glass Isolation) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--glass-border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .topbar-glass {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px max(20px, env(safe-area-inset-right, 0px)) 12px max(20px, env(safe-area-inset-left, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+    .brand-role {
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+    @media (max-width: 559px) {
+      .brand-role {
+        display: block;
+        margin-left: 0;
+        margin-top: 1px;
+        font-size: 0.72rem;
+      }
+    }
+
+    /* Main Container */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px max(20px, env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+    }
+
+    section[id] {
+      scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px));
+    }
+
+    /* Hero Title */
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      background: var(--title-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-title-muted {
+      color: var(--title-muted-ink);
+      -webkit-text-fill-color: var(--title-muted-ink);
+    }
+
+    /* Specular Glass Cards */
+    .glass-card {
+      position: relative;
+      background: var(--card-wash), var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow), var(--specular-edge);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: border-color 0.25s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
+    }
+    .specular-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(52, 211, 153, 0.11), transparent 60%);
+    }
+    .specular-card:hover::before {
+      opacity: 1;
+    }
+
+    .subcard {
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      box-shadow: var(--specular-edge);
+    }
+
+    /* 2-Column Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+        gap: 24px;
+      }
+      .glass-card.sticky-panel {
+        position: sticky;
+        top: calc(82px + env(safe-area-inset-top, 0px));
+        max-height: calc(100dvh - 104px - env(safe-area-inset-top, 0px));
+        overflow-y: auto;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      max-width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-wrap {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: #FFFFFF;
+      box-shadow: var(--btn-shadow);
+    }
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--bg-subcard);
+      color: var(--text-main);
+      border-color: var(--glass-border);
+      box-shadow: var(--specular-edge);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--glass-border-light);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--glass-border);
+    }
+    .btn-ghost:hover {
+      color: var(--text-main);
+      background: var(--emerald-soft);
+      border-color: var(--glass-border-light);
+    }
+    .btn-icon-nudge {
+      transition: transform 0.25s var(--ease-spring);
+      flex-shrink: 0;
+    }
+    .btn:hover .btn-icon-nudge {
+      transform: translateX(2px);
+    }
+    @media (max-width: 479px) {
+      .btn-label-desktop { display: none; }
+    }
+
+    /* Metric Cards */
+    .metric-card {
+      background: var(--card-wash), var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--card-shadow), var(--specular-edge);
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring), border-color 0.25s ease;
+      min-width: 0;
+    }
+    .metric-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover), var(--specular-edge);
+      border-color: var(--glass-border-light);
+    }
+    .metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      line-height: 1.25;
+      white-space: normal;
+    }
+    @media (max-width: 480px) {
+      .metric-label { font-size: 10px; }
+    }
+
+    /* Form Controls */
+    .field, .form-group {
+      min-width: 0;
+    }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input[type="number"] {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"] {
+      display: block;
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: 38px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-elevated);
+    }
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+    table.audit-table th {
+      padding: 11px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--bg-subcard);
+      border-bottom: 1px solid var(--glass-border);
+      white-space: nowrap;
+    }
+    table.audit-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--glass-border);
+      vertical-align: middle;
+    }
+    table.audit-table tbody tr {
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+    table.audit-table tbody tr:hover {
+      background: var(--bg-surface-hover);
+    }
+    table.audit-table tbody tr td:first-child {
+      border-left: 2px solid transparent;
+    }
+    table.audit-table tbody tr:hover td:first-child {
+      border-left: 2px solid var(--emerald-bright);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-critical {
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+    }
+    .badge-anomaly {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+    .badge-mismatch {
+      background: rgba(45, 212, 191, 0.12);
+      color: var(--accent-teal);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+    }
+    .badge-ok {
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.26);
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed var(--glass-border-light);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: var(--bg-subcard);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+    .dropzone.drag-over {
+      border-color: var(--emerald-bright);
+      background: var(--emerald-soft);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 4, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 18px;
+      box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.75), var(--specular-edge);
+      padding: 22px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right, 0px));
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      z-index: 70;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: var(--card-shadow);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast.is-visible {
+      display: flex;
+      animation: toastIn 0.25s var(--ease-spring);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Mobile Thumb Dock */
+    .mobile-thumb-bar {
+      display: none;
+      position: fixed;
+      left: max(12px, env(safe-area-inset-left, 0px));
+      right: max(12px, env(safe-area-inset-right, 0px));
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      background-color: var(--bg-topbar);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 14px;
+      padding: 8px 10px;
+      box-shadow: var(--card-shadow);
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+      transition: opacity 0.25s var(--ease-spring), transform 0.25s var(--ease-spring);
+    }
+    .mobile-thumb-bar.is-mounted {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mobile-thumb-bar.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .thumb-bar-glass {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    @media (min-width: 768px) {
+      .mobile-thumb-bar,
+      .mobile-thumb-bar.is-mounted {
+        display: none !important;
+      }
+    }
+
+    /* Accordion / Collapsible details */
+    details summary {
+      cursor: pointer;
+      list-style: none;
+    }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- Frosted Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-glass" aria-hidden="true"></div>
+    <div class="topbar-inner">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: var(--btn-primary-bg); box-shadow: var(--btn-shadow);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="brand-title">
+            3PL Invoice Auditor
+            <span class="brand-role">Zero-Trust Rate-Card Reconciliation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnExportConfigTop" type="button" class="btn btn-ghost" title="Export Rate-Card JSON">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-label-desktop">Rate JSON</span>
+        </button>
+        <button id="btnQbrTop" type="button" class="btn btn-secondary" title="Open QBR Dispute Brief">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="btn-label-desktop">QBR Brief</span>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-ghost" aria-label="Theme: System" title="Theme: System (click to cycle)">
+          <span id="themeIconWrap" class="flex items-center justify-center"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- Hero & Zero-Trust Runtime Banner -->
+    <section class="mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold" style="background: var(--emerald-soft); border: 1px solid var(--glass-border-light); color: var(--emerald-bright);">
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--emerald-bright);"></span>
+          <span>100% Browser-Local Execution — Zero Network Ingestion</span>
+        </div>
+        <div id="piiStatusPill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium" style="background: var(--bg-subcard); border: 1px solid var(--glass-border); color: var(--text-muted);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span id="piiStatusText">PII Cleanser Armed (Name, Address, Email, Phone)</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title mb-2">
+        Deterministic 3PL Invoice <span class="hero-title-muted">&amp; Rate-Card Variance Auditor</span>
+      </h1>
+      <p class="text-sm max-w-3xl" style="color: var(--text-muted);">
+        Reconcile ShipBob, Extensiv, ShipHero, and custom WMS billing exports against your contracted Master Service Agreement (MSA). Detects Peak vs. Daily Average Storage traps, DIM weight inflation, pick-fee tier creep, and unauthorized carrier pass-through markups—without a single byte leaving your browser.
+      </p>
+    </section>
+
+    <!-- 2-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- LEFT COLUMN: Ingestion + Contracted MSA Rate Card -->
+      <aside class="glass-card specular-card sticky-panel p-4 sm:p-5 space-y-5">
+        <!-- 1. Ingestion Layer -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h2 class="font-display text-sm font-700 uppercase tracking-wider" style="color: var(--text-secondary);">1. Invoice &amp; SKU Ingestion</h2>
+            <span id="wmsDetectedBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-md" style="background: var(--bg-subcard); color: var(--text-muted); border: 1px solid var(--glass-border);">Ready</span>
+          </div>
+
+          <button id="btnLoadSample" type="button" class="btn btn-primary btn-wrap w-full mb-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Load Sample $48K 3PL Invoice (150 Rows)</span>
+            <svg class="btn-icon-nudge" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <div id="invoiceDropzone" class="dropzone mb-2.5" tabindex="0" role="button" aria-label="Upload 3PL Invoice CSV">
+            <input id="invoiceFileInput" type="file" accept=".csv,.tsv,.txt" class="hidden">
+            <div class="flex flex-col items-center gap-1">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <div class="text-xs font-semibold" style="color: var(--text-main);">Drop 3PL Invoice CSV or Click to Browse</div>
+              <div class="text-[11px]" style="color: var(--text-dim);">ShipBob, Extensiv/3PL Central, ShipHero, Generic WMS</div>
+            </div>
+          </div>
+
+          <!-- Optional SKU Master + Paste Raw Parser -->
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <label class="btn btn-secondary text-xs py-2 cursor-pointer">
+              <input id="skuFileInput" type="file" accept=".csv,.tsv" class="hidden">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              <span id="skuFileLabel">SKU Master CSV</span>
+            </label>
+            <button id="btnTogglePaste" type="button" class="btn btn-secondary text-xs py-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Paste Table</span>
+            </button>
+          </div>
+
+          <div id="pasteContainer" class="hidden subcard p-3 mb-2 space-y-2">
+            <label for="pasteTextarea" class="field-label">Paste raw CSV / TSV rows from Excel or WMS</label>
+            <textarea id="pasteTextarea" rows="4" placeholder="Line_ID,Category,Order_ID,Units,Billed_Amount,..."></textarea>
+            <button id="btnParsePasted" type="button" class="btn btn-primary w-full text-xs py-2">Parse &amp; Scrub Pasted Data</button>
+          </div>
+
+          <!-- Adaptive Column-Mapping Matrix -->
+          <details id="columnMappingDetails" class="subcard p-3">
+            <summary class="flex items-center justify-between text-xs font-semibold" style="color: var(--text-secondary);">
+              <span>Adaptive Column-Mapping Matrix</span>
+              <span class="text-[11px]" style="color: var(--text-muted);">Auto-Alias</span>
+            </summary>
+            <div id="columnMappingGrid" class="mt-3 grid grid-cols-2 gap-2 text-xs">
+              <div class="text-[11px] col-span-2" style="color: var(--text-dim);">Load a CSV or sample invoice to inspect/override column aliases.</div>
+            </div>
+          </details>
+        </div>
+
+        <hr style="border-color: var(--glass-border);">
+
+        <!-- 2. Contracted MSA Rate-Card Persistence (IndexedDB) -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h2 class="font-display text-sm font-700 uppercase tracking-wider" style="color: var(--text-secondary);">2. MSA Rate-Card Profile</h2>
+            <span class="text-[11px] font-mono-num" style="color: var(--emerald-bright);">IndexedDB</span>
+          </div>
+
+          <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-2 mb-3">
+            <div class="field">
+              <label for="rateProfileName" class="field-label">Facility / 3PL Profile Name</label>
+              <input id="rateProfileName" type="text" value="Enterprise 3PL MSA (Standard)">
+            </div>
+            <div class="flex items-end gap-1.5">
+              <button id="btnSaveRateCard" type="button" class="btn btn-secondary px-3 py-2 text-xs" title="Save Rate Card to IndexedDB">Save</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Storage -->
+            <div class="subcard p-3">
+              <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--emerald-bright);">Engine 1 · Storage Schedule</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="field">
+                  <label for="ratePalletDaily" class="field-label">Pallet ($/day avg)</label>
+                  <input id="ratePalletDaily" type="number" step="0.01" min="0" value="0.75">
+                </div>
+                <div class="field">
+                  <label for="rateBinDaily" class="field-label">Bin/Shelf ($/day)</label>
+                  <input id="rateBinDaily" type="number" step="0.01" min="0" value="0.12">
+                </div>
+                <div class="field">
+                  <label for="rateCycleDays" class="field-label">Cycle Days</label>
+                  <input id="rateCycleDays" type="number" step="1" min="1" max="31" value="30">
+                </div>
+                <div class="field">
+                  <label for="rateStorageBasis" class="field-label">Contract Basis</label>
+                  <select id="rateStorageBasis">
+                    <option value="daily_avg" selected>Daily Average</option>
+                    <option value="peak">Peak Snapshot</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pick Fees -->
+            <div class="subcard p-3">
+              <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--emerald-bright);">Engine 2 · Pick-Fee Tiers</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="field">
+                  <label for="rateBasePick" class="field-label">Base Order Pick ($)</label>
+                  <input id="rateBasePick" type="number" step="0.01" min="0" value="2.10">
+                </div>
+                <div class="field">
+                  <label for="rateAddUnitPick" class="field-label">Add'l Unit Pick ($)</label>
+                  <input id="rateAddUnitPick" type="number" step="0.01" min="0" value="0.45">
+                </div>
+              </div>
+            </div>
+
+            <!-- DIM & Pass-Through -->
+            <div class="subcard p-3">
+              <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--emerald-bright);">Engine 3 &amp; 4 · DIM &amp; Carrier</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="field">
+                  <label for="rateDimDivisor" class="field-label">DIM Divisor</label>
+                  <input id="rateDimDivisor" type="number" step="1" min="1" value="139">
+                </div>
+                <div class="field">
+                  <label for="ratePassThroughPct" class="field-label">Pass-Through +%</label>
+                  <input id="ratePassThroughPct" type="number" step="0.1" min="0" value="3.0">
+                </div>
+                <div class="field">
+                  <label for="rateDasFee" class="field-label">Contract DAS ($)</label>
+                  <input id="rateDasFee" type="number" step="0.01" min="0" value="3.95">
+                </div>
+                <div class="field">
+                  <label for="rateEdasFee" class="field-label">Contract EDAS ($)</label>
+                  <input id="rateEdasFee" type="number" step="0.01" min="0" value="5.25">
+                </div>
+                <div class="field col-span-2">
+                  <label for="rateMinSpendFloor" class="field-label">Monthly Minimum Spend Floor ($)</label>
+                  <input id="rateMinSpendFloor" type="number" step="100" min="0" value="15000">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mt-3">
+            <button id="btnExportConfig" type="button" class="btn btn-ghost text-xs py-2">Export JSON</button>
+            <label class="btn btn-ghost text-xs py-2 cursor-pointer">
+              <input id="importConfigInput" type="file" accept=".json" class="hidden">
+              <span>Import JSON</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Telemetry, Leakage Breakdown, Actions & Ledger -->
+      <div class="space-y-5 min-w-0">
+        <!-- Dynamic Recovery Telemetry -->
+        <section id="telemetrySection" aria-label="Variance Recovery Telemetry">
+          <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+            <div class="metric-card">
+              <div class="metric-label">Total Billed Amount</div>
+              <div id="metricBilled" class="font-mono-num text-xl sm:text-2xl font-bold mt-1.5" style="color: var(--text-main);">$0.00</div>
+              <div id="metricRowsCount" class="text-[11px] mt-1" style="color: var(--text-dim);">0 line items audited</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Expected Contractual Cost</div>
+              <div id="metricExpected" class="font-mono-num text-xl sm:text-2xl font-bold mt-1.5" style="color: var(--text-secondary);">$0.00</div>
+              <div class="text-[11px] mt-1" style="color: var(--text-dim);">Verified MSA baseline</div>
+            </div>
+            <div class="metric-card" style="border-color: rgba(244, 63, 94, 0.25);">
+              <div class="metric-label">Net Detected Variance</div>
+              <div id="metricVariance" class="font-mono-num text-xl sm:text-2xl font-bold mt-1.5" style="color: var(--accent-rose);">$0.00</div>
+              <div id="metricVariancePct" class="text-[11px] font-mono-num mt-1" style="color: var(--accent-rose);">0.00% overbilling</div>
+            </div>
+            <div class="metric-card" style="border-color: var(--glass-border-light);">
+              <div class="metric-label">Annualized EBITDA Recovery</div>
+              <div id="metricAnnualized" class="font-mono-num text-xl sm:text-2xl font-bold mt-1.5" style="color: var(--emerald-bright);">$0.00</div>
+              <div class="text-[11px] mt-1" style="color: var(--text-muted);">12-month run-rate impact</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 Structural Billing Leaks Breakdown -->
+        <section id="leakageSection" class="glass-card specular-card p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-display text-base font-bold" style="color: var(--text-main);">Structural Leakage Breakdown</h2>
+              <p class="text-xs" style="color: var(--text-muted);">Deterministic attribution across the 4 primary 3PL billing leak vectors</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnOpenQbr" type="button" class="btn btn-primary text-xs">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>Copy QBR Dispute Brief</span>
+              </button>
+              <button id="btnExportCsv" type="button" class="btn btn-secondary text-xs">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Export Variance CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="leakageGrid">
+            <div class="subcard p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold" style="color: var(--text-main);">1. Peak vs. Daily Avg Storage</span>
+                <span id="leakStorageVal" class="font-mono-num text-xs font-bold" style="color: var(--accent-rose);">$0.00</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-base);">
+                <div id="leakStorageBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent-rose);"></div>
+              </div>
+            </div>
+
+            <div class="subcard p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold" style="color: var(--text-main);">2. Pick Fee Creep &amp; Order Tiering</span>
+                <span id="leakPickVal" class="font-mono-num text-xs font-bold" style="color: var(--accent-amber);">$0.00</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-base);">
+                <div id="leakPickBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent-amber);"></div>
+              </div>
+            </div>
+
+            <div class="subcard p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold" style="color: var(--text-main);">3. DIM Weight &amp; Zone Inflation</span>
+                <span id="leakDimVal" class="font-mono-num text-xs font-bold" style="color: var(--accent-teal);">$0.00</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-base);">
+                <div id="leakDimBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent-teal);"></div>
+              </div>
+            </div>
+
+            <div class="subcard p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-semibold" style="color: var(--text-main);">4. Carrier Pass-Through &amp; Floor</span>
+                <span id="leakPassVal" class="font-mono-num text-xs font-bold" style="color: var(--emerald-bright);">$0.00</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-base);">
+                <div id="leakPassBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--emerald-bright);"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Line-Item Discrepancy Ledger -->
+        <section id="ledgerSection" class="glass-card specular-card p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-display text-base font-bold" style="color: var(--text-main);">Line-Item Discrepancy Ledger</h2>
+              <p class="text-xs" style="color: var(--text-muted);">Click any row to inspect the deterministic formula &amp; MSA clause verification</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none" style="color: var(--text-secondary);">
+              <input id="filterFlaggedOnly" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-500">
+              <span>Show Variances Only</span>
+            </label>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+            <div class="field">
+              <input id="filterSearch" type="search" placeholder="Search Order ID, SKU, or finding...">
+            </div>
+            <div class="field">
+              <select id="filterCategory">
+                <option value="ALL">All Audit Engines</option>
+                <option value="Storage">Engine 1: Storage</option>
+                <option value="Pick Fee">Engine 2: Pick Fee</option>
+                <option value="DIM &amp; Zone">Engine 3: DIM &amp; Zone</option>
+                <option value="Pass-Through">Engine 4: Pass-Through &amp; Floor</option>
+              </select>
+            </div>
+            <div class="field">
+              <select id="filterSeverity">
+                <option value="ALL">All Severities</option>
+                <option value="Critical Discrepancy">Critical Discrepancy</option>
+                <option value="Surcharge Anomaly">Surcharge Anomaly</option>
+                <option value="Tier Mismatch">Tier Mismatch</option>
+                <option value="Unverifiable">Unverifiable (Missing DIM)</option>
+                <option value="Verified">Verified (No Variance)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Line / Order</th>
+                  <th>Engine</th>
+                  <th>Billed</th>
+                  <th>Expected</th>
+                  <th>Variance</th>
+                  <th>Severity</th>
+                  <th>Audit Finding</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerBody">
+                <tr>
+                  <td colspan="7" class="text-center py-10 text-sm" style="color: var(--text-muted);">
+                    Click <strong>"Load Sample $48K 3PL Invoice"</strong> or upload a WMS CSV export to run a deterministic audit.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="ledgerPaginationNote" class="mt-2.5 text-[11px] flex items-center justify-between" style="color: var(--text-dim);">
+            <span id="ledgerShowingText">Showing 0 of 0 rows</span>
+            <span>PII fields (Recipient, Address, Email, Phone) are stripped prior to state storage</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Strategic Conversion Touchpoint Footer -->
+    <footer class="mt-10 pt-6 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs" style="border-color: var(--glass-border); color: var(--text-muted);">
+      <div class="space-y-1 max-w-2xl">
+        <div class="font-semibold" style="color: var(--text-main);">
+          Engineered by <a href="https://haroldjpcastro.github.io/" target="_blank" rel="noopener noreferrer" class="underline decoration-emerald-500/50 hover:text-emerald-400">Harold Castro</a> — Strategic Operations Leader &amp; AI Systems Architect
+        </div>
+        <p style="color: var(--text-dim);">
+          Disclaimer: All outputs represent deterministic technical &amp; operational discrepancy findings for Master Service Agreement (MSA) account reviews and do not constitute formal legal counsel.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://haroldjpcastro.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-xs">Portfolio</a>
+        <a href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer" class="btn btn-secondary text-xs">
+          <span>Book Ops Audit Review</span>
+          <svg class="btn-icon-nudge" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Mobile Thumb Dock -->
+  <div id="mobileThumbBar" class="mobile-thumb-bar" aria-label="Quick Actions">
+    <div class="thumb-bar-glass" aria-hidden="true"></div>
+    <button id="btnMobileSample" type="button" class="btn btn-primary text-xs py-2 px-3 flex-1">Load $48K Sample</button>
+    <button id="btnMobileQbr" type="button" class="btn btn-secondary text-xs py-2 px-3">QBR Brief</button>
+    <button id="btnMobileCsv" type="button" class="btn btn-ghost text-xs py-2 px-2.5">CSV</button>
+  </div>
+
+  <!-- QBR Dispute Brief Modal -->
+  <div id="qbrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qbrModalTitle">
+    <div class="modal-card">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div>
+          <h3 id="qbrModalTitle" class="font-display text-lg font-bold" style="color: var(--text-main);">Formal QBR Dispute Package</h3>
+          <p class="text-xs" style="color: var(--text-muted);">Ready-to-send MSA discrepancy notice with exact dollar deltas</p>
+        </div>
+        <button id="btnCloseQbr" type="button" class="btn btn-ghost px-2.5 py-1.5 text-xs" aria-label="Close modal">✕</button>
+      </div>
+      <textarea id="qbrMemoText" rows="16" class="font-mono-num text-xs leading-relaxed mb-4" readonly></textarea>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button id="btnDownloadCsvFromModal" type="button" class="btn btn-secondary text-xs">Download Variance CSV</button>
+        <button id="btnCopyQbr" type="button" class="btn btn-primary text-xs">Copy QBR Brief to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row Formula Inspector Modal -->
+  <div id="rowModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rowModalTitle">
+    <div class="modal-card">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <h3 id="rowModalTitle" class="font-display text-base font-bold" style="color: var(--text-main);">Deterministic Audit Trace</h3>
+        <button id="btnCloseRowModal" type="button" class="btn btn-ghost px-2.5 py-1.5 text-xs" aria-label="Close modal">✕</button>
+      </div>
+      <div id="rowModalBody" class="space-y-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="w-2 h-2 rounded-full" style="background: var(--emerald-bright);"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+       * 1. SYSTEM-DEFAULT THEME ENGINE (System -> Dark -> Light)
+       * ========================================================= */
+      const THEME_MODES = ['system', 'dark', 'light'];
+      const sysMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+      let themeMode = 'system';
+      try {
+        const saved = localStorage.getItem('app_theme');
+        if (THEME_MODES.includes(saved)) themeMode = saved;
+      } catch (_) {}
+
+      const THEME_ICONS = {
+        system: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+        dark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        light: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+      };
+
+      function applyTheme(mode) {
+        themeMode = mode;
+        const resolved = mode === 'system' ? (sysMedia && sysMedia.matches ? 'light' : 'dark') : mode;
+        document.documentElement.setAttribute('data-theme', resolved);
+        const bgHex = resolved === 'light' ? '#F3F7F5' : '#060A08';
+        document.documentElement.style.backgroundColor = bgHex;
+        const metaTheme = document.getElementById('metaThemeColor');
+        if (metaTheme) metaTheme.setAttribute('content', bgHex);
+        const btn = document.getElementById('btnTheme');
+        const iconWrap = document.getElementById('themeIconWrap');
+        if (iconWrap) iconWrap.innerHTML = THEME_ICONS[mode] || THEME_ICONS.system;
+        if (btn) {
+          const label = 'Theme: ' + mode.charAt(0).toUpperCase() + mode.slice(1);
+          btn.setAttribute('title', label + ' (click to cycle)');
+          btn.setAttribute('aria-label', label);
+        }
+        try { localStorage.setItem('app_theme', mode); } catch (_) {}
+      }
+
+      if (sysMedia && sysMedia.addEventListener) {
+        sysMedia.addEventListener('change', () => {
+          if (themeMode === 'system') applyTheme('system');
+        });
+      }
+      applyTheme(themeMode);
+
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        const next = THEME_MODES[(THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length];
+        applyTheme(next);
+      });
+
+      /* Specular card cursor spotlight */
+      document.querySelectorAll('.specular-card').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      /* =========================================================
+       * 2. INDEXEDDB PERSISTENCE (3PLAuditorDB)
+       * ========================================================= */
+      const DB_NAME = '3PLAuditorDB';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'rate_cards';
+
+      function openAuditorDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return resolve(null);
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveRateCardToDB(rateCard) {
+        try {
+          const db = await openAuditorDB();
+          if (!db) return;
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put({ id: 'active_profile', ...rateCard, updatedAt: new Date().toISOString() });
+        } catch (_) {}
+      }
+
+      async function loadRateCardFromDB() {
+        try {
+          const db = await openAuditorDB();
+          if (!db) return null;
+          return new Promise((resolve) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get('active_profile');
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (_) {
+          return null;
+        }
+      }
+
+      /* =========================================================
+       * 3. APPLICATION STATE & RATE CARD READERS
+       * ========================================================= */
+      const state = {
+        rawHeaders: [],
+        rawRows: [],
+        columnMap: {},
+        skuMaster: new Map(),
+        auditResults: [],
+        summary: {
+          billed: 0,
+          expected: 0,
+          variance: 0,
+          variancePct: 0,
+          annualized: 0,
+          leaks: { storage: 0, pick: 0, dim: 0, passThrough: 0 }
+        },
+        piiScrubbedCount: 0,
+        wmsLabel: 'Ready'
+      };
+
+      const RATE_INPUT_IDS = [
+        'rateProfileName', 'ratePalletDaily', 'rateBinDaily', 'rateCycleDays',
+        'rateStorageBasis', 'rateBasePick', 'rateAddUnitPick', 'rateDimDivisor',
+        'ratePassThroughPct', 'rateDasFee', 'rateEdasFee', 'rateMinSpendFloor'
+      ];
+
+      function getRateCard() {
+        return {
+          profileName: document.getElementById('rateProfileName').value.trim() || 'Enterprise 3PL MSA',
+          palletDaily: parseFloat(document.getElementById('ratePalletDaily').value) || 0,
+          binDaily: parseFloat(document.getElementById('rateBinDaily').value) || 0,
+          cycleDays: Math.max(1, parseInt(document.getElementById('rateCycleDays').value, 10) || 30),
+          storageBasis: document.getElementById('rateStorageBasis').value || 'daily_avg',
+          basePick: parseFloat(document.getElementById('rateBasePick').value) || 0,
+          addUnitPick: parseFloat(document.getElementById('rateAddUnitPick').value) || 0,
+          dimDivisor: Math.max(1, parseFloat(document.getElementById('rateDimDivisor').value) || 139),
+          passThroughPct: parseFloat(document.getElementById('ratePassThroughPct').value) || 0,
+          dasFee: parseFloat(document.getElementById('rateDasFee').value) || 0,
+          edasFee: parseFloat(document.getElementById('rateEdasFee').value) || 0,
+          minSpendFloor: parseFloat(document.getElementById('rateMinSpendFloor').value) || 0
+        };
+      }
+
+      function applyRateCardToUI(rc) {
+        if (!rc) return;
+        if (rc.profileName !== undefined) document.getElementById('rateProfileName').value = rc.profileName;
+        if (rc.palletDaily !== undefined) document.getElementById('ratePalletDaily').value = rc.palletDaily;
+        if (rc.binDaily !== undefined) document.getElementById('rateBinDaily').value = rc.binDaily;
+        if (rc.cycleDays !== undefined) document.getElementById('rateCycleDays').value = rc.cycleDays;
+        if (rc.storageBasis !== undefined) document.getElementById('rateStorageBasis').value = rc.storageBasis;
+        if (rc.basePick !== undefined) document.getElementById('rateBasePick').value = rc.basePick;
+        if (rc.addUnitPick !== undefined) document.getElementById('rateAddUnitPick').value = rc.addUnitPick;
+        if (rc.dimDivisor !== undefined) document.getElementById('rateDimDivisor').value = rc.dimDivisor;
+        if (rc.passThroughPct !== undefined) document.getElementById('ratePassThroughPct').value = rc.passThroughPct;
+        if (rc.dasFee !== undefined) document.getElementById('rateDasFee').value = rc.dasFee;
+        if (rc.edasFee !== undefined) document.getElementById('rateEdasFee').value = rc.edasFee;
+        if (rc.minSpendFloor !== undefined) document.getElementById('rateMinSpendFloor').value = rc.minSpendFloor;
+      }
+
+      /* =========================================================
+       * 4. CLIENT-SIDE PII CLEANSER
+       * ========================================================= */
+      const PII_HEADER_REGEX = /(recipient|customer.?name|ship.?to.?name|first.?name|last.?name|full.?name|address|street|addr|email|e-mail|phone|tel|mobile|cell)/i;
+      const EMAIL_REGEX = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+      const PHONE_REGEX = /(\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/g;
+
+      function scrubPII(rows, headers) {
+        let scrubbedFields = 0;
+        const piiCols = new Set(headers.filter(h => PII_HEADER_REGEX.test(h)));
+        const cleanHeaders = headers.filter(h => !piiCols.has(h));
+
+        const cleanRows = rows.map(row => {
+          const out = {};
+          for (const h of headers) {
+            if (piiCols.has(h)) {
+              if (row[h] !== undefined && String(row[h]).trim() !== '') scrubbedFields++;
+              continue;
+            }
+            let val = row[h];
+            if (typeof val === 'string') {
+              const before = val;
+              val = val.replace(EMAIL_REGEX, '[REDACTED_EMAIL]').replace(PHONE_REGEX, '[REDACTED_PHONE]');
+              if (val !== before) scrubbedFields++;
+            }
+            out[h] = val;
+          }
+          return out;
+        });
+
+        return { cleanRows, cleanHeaders, scrubbedFields };
+      }
+
+      /* =========================================================
+       * 5. ADAPTIVE COLUMN-MAPPING MATRIX
+       * ========================================================= */
+      const FIELD_ALIASES = {
+        lineId: ['line_id', 'id', 'transaction_id', 'tx_id', 'invoice_line', 'ref'],
+        orderId: ['order_id', 'order', 'order_number', 'shipment_id', 'reference_id'],
+        category: ['category', 'charge_type', 'fee_type', 'type', 'service_type', 'billing_code'],
+        description: ['description', 'charge_description', 'notes', 'memo', 'fee_name'],
+        sku: ['sku', 'item_sku', 'product_sku', 'upc'],
+        billed: ['billed_amount', 'billed', 'amount', 'total', 'charge', 'cost', 'total_charge'],
+        units: ['units', 'qty', 'quantity', 'item_count', 'unit_count', 'pieces'],
+        peakUnits: ['peak_units', 'peak_pallets', 'max_units', 'snapshot_units'],
+        avgUnits: ['avg_units', 'daily_avg_units', 'mean_units', 'avg_pallets'],
+        storageType: ['storage_type', 'unit_type', 'location_type'],
+        length: ['length', 'l', 'box_l', 'len'],
+        width: ['width', 'w', 'box_w', 'wid'],
+        height: ['height', 'h', 'box_h', 'ht'],
+        actualWeight: ['actual_weight', 'scale_weight', 'net_weight', 'weight_oz', 'weight_lbs', 'weight'],
+        billedWeight: ['billed_weight', 'dim_billed_weight', 'charged_weight'],
+        carrierRatePerLb: ['rate_per_lb', 'weight_rate', 'tier_rate'],
+        baseSurcharge: ['base_surcharge', 'carrier_base_fee', 'actual_surcharge', 'raw_surcharge'],
+        surchargeType: ['surcharge_type', 'accessorial', 'accessorial_type']
+      };
+
+      function detectColumnMap(headers) {
+        const lowerMap = new Map(headers.map(h => [h.toLowerCase().trim(), h]));
+        const map = {};
+        for (const [key, aliases] of Object.entries(FIELD_ALIASES)) {
+          let found = '';
+          for (const alias of aliases) {
+            if (lowerMap.has(alias)) {
+              found = lowerMap.get(alias);
+              break;
+            }
+          }
+          if (!found) {
+            for (const h of headers) {
+              const hl = h.toLowerCase();
+              if (aliases.some(a => hl.includes(a))) {
+                found = h;
+                break;
+              }
+            }
+          }
+          map[key] = found;
+        }
+        return map;
+      }
+
+      function detectWmsSchema(headers) {
+        const joined = headers.join(' ').toLowerCase();
+        if (joined.includes('shipbob') || joined.includes('fulfillment_center')) return 'ShipBob Export';
+        if (joined.includes('3pl central') || joined.includes('extensiv') || joined.includes('warehouse_transaction')) return 'Extensiv / 3PL Central';
+        if (joined.includes('shiphero')) return 'ShipHero Export';
+        return 'Generic WMS CSV';
+      }
+
+      function renderColumnMappingUI() {
+        const grid = document.getElementById('columnMappingGrid');
+        if (!state.rawHeaders.length) return;
+        const fields = [
+          ['lineId', 'Line / Tx ID'],
+          ['category', 'Charge Category'],
+          ['billed', 'Billed Amount ($)'],
+          ['units', 'Units / Qty'],
+          ['avgUnits', 'Daily Avg Units'],
+          ['peakUnits', 'Peak Units'],
+          ['billedWeight', 'Billed Weight'],
+          ['baseSurcharge', 'Base Surcharge']
+        ];
+        grid.innerHTML = fields.map(([key, label]) => {
+          const opts = ['<option value="">— Auto / None —</option>']
+            .concat(state.rawHeaders.map(h => `<option value="${escapeHtml(h)}" ${state.columnMap[key] === h ? 'selected' : ''}>${escapeHtml(h)}</option>`))
+            .join('');
+          return `
+            <div class="field">
+              <label class="field-label">${label}</label>
+              <select data-map-key="${key}" class="col-map-select">${opts}</select>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.col-map-select').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            state.columnMap[e.target.dataset.mapKey] = e.target.value;
+            runDeterministicAudit();
+          });
+        });
+      }
+
+      /* =========================================================
+       * 6. DETERMINISTIC AUDIT ENGINES (1-4)
+       * ========================================================= */
+      function num(val, fallback = 0) {
+        if (val === undefined || val === null || val === '') return fallback;
+        const cleaned = String(val).replace(/[$,\s]/g, '');
+        const parsed = parseFloat(cleaned);
+        return Number.isFinite(parsed) ? parsed : fallback;
+      }
+
+      function round2(n) {
+        return Math.round((n + Number.EPSILON) * 100) / 100;
+      }
+
+      function runDeterministicAudit() {
+        const rc = getRateCard();
+        const m = state.columnMap;
+        const results = [];
+
+        let totalBilled = 0;
+        let totalExpected = 0;
+        let leakStorage = 0;
+        let leakPick = 0;
+        let leakDim = 0;
+        let leakPass = 0;
+
+        for (let i = 0; i < state.rawRows.length; i++) {
+          const row = state.rawRows[i];
+          const lineId = (m.lineId && row[m.lineId]) || (m.orderId && row[m.orderId]) || `ROW-${i + 1}`;
+          const orderId = (m.orderId && row[m.orderId]) || lineId;
+          const rawCat = String((m.category && row[m.category]) || '').toLowerCase();
+          const desc = String((m.description && row[m.description]) || rawCat || 'Fulfillment Line');
+          const sku = String((m.sku && row[m.sku]) || '');
+          const billed = round2(num(m.billed ? row[m.billed] : 0));
+
+          let engine = 'Verified';
+          let expected = billed;
+          let severity = 'Verified';
+          let finding = 'Matches contracted MSA rate schedule.';
+          let trace = {};
+
+          // ENGINE 1: Storage Delta Reconciler
+          if (rawCat.includes('storage') || rawCat.includes('pallet') || rawCat.includes('bin')) {
+            engine = 'Storage';
+            const storageType = String((m.storageType && row[m.storageType]) || rawCat).toLowerCase();
+            const isBin = storageType.includes('bin') || storageType.includes('shelf');
+            const dailyRate = isBin ? rc.binDaily : rc.palletDaily;
+            const avgUnits = num(m.avgUnits ? row[m.avgUnits] : 0);
+            const peakUnits = num(m.peakUnits ? row[m.peakUnits] : 0);
+
+            if (rc.storageBasis === 'daily_avg' && avgUnits > 0) {
+              expected = round2(avgUnits * dailyRate * rc.cycleDays);
+              const delta = round2(billed - expected);
+              if (delta > 0.01) {
+                leakStorage = round2(leakStorage + delta);
+                severity = 'Critical Discrepancy';
+                finding = peakUnits > avgUnits
+                  ? `Peak snapshot (${peakUnits} units) billed instead of Daily Avg (${avgUnits} units × $${dailyRate}/day × ${rc.cycleDays}d)`
+                  : `Storage rate over-allocation vs. $${dailyRate}/day × ${rc.cycleDays}d`;
+              }
+              trace = {
+                formula: 'Expected = Daily_Avg_Units × Rate_Contracted × Cycle_Days',
+                inputs: { avgUnits, peakUnits, dailyRate, cycleDays: rc.cycleDays, billed, expected }
+              };
+            }
+          }
+          // ENGINE 2: Pick-Fee & Order-Tier Auditor
+          else if (rawCat.includes('pick') || rawCat.includes('kit') || rawCat.includes('fulfill')) {
+            engine = 'Pick Fee';
+            const units = Math.max(1, num(m.units ? row[m.units] : 1));
+            expected = round2(rc.basePick + Math.max(0, units - 1) * rc.addUnitPick);
+            const delta = round2(billed - expected);
+            if (delta > 0.01) {
+              leakPick = round2(leakPick + delta);
+              if (rawCat.includes('kit') || desc.toLowerCase().includes('kitting')) {
+                severity = 'Tier Mismatch';
+                finding = `Standard ${units}-unit order misclassified under uncontracted kitting fee`;
+              } else {
+                severity = 'Tier Mismatch';
+                finding = `Pick creep: ${units} units expected $${rc.basePick.toFixed(2)} + ${Math.max(0, units - 1)}×$${rc.addUnitPick.toFixed(2)}`;
+              }
+            }
+            trace = {
+              formula: 'Expected = Base_Pick + max(0, Units - 1) × Add_Unit_Rate',
+              inputs: { units, basePick: rc.basePick, addUnitPick: rc.addUnitPick, billed, expected }
+            };
+          }
+          // ENGINE 3: DIM Weight & Zone / DAS Inflation
+          else if (rawCat.includes('dim') || rawCat.includes('parcel') || rawCat.includes('freight') || rawCat.includes('das') || rawCat.includes('edas')) {
+            engine = 'DIM & Zone';
+            const sType = String((m.surchargeType && row[m.surchargeType]) || desc).toUpperCase();
+
+            if (sType.includes('EDAS')) {
+              expected = round2(rc.edasFee);
+              const delta = round2(billed - expected);
+              if (delta > 0.01) {
+                leakDim = round2(leakDim + delta);
+                severity = 'Surcharge Anomaly';
+                finding = `EDAS billed at $${billed.toFixed(2)} vs. contracted $${rc.edasFee.toFixed(2)}`;
+              }
+              trace = { formula: 'Expected = Contracted_EDAS_Fee', inputs: { billed, expected } };
+            } else if (sType.includes('DAS')) {
+              expected = round2(rc.dasFee);
+              const delta = round2(billed - expected);
+              if (delta > 0.01) {
+                leakDim = round2(leakDim + delta);
+                severity = 'Surcharge Anomaly';
+                finding = `DAS billed at $${billed.toFixed(2)} vs. contracted $${rc.dasFee.toFixed(2)}`;
+              }
+              trace = { formula: 'Expected = Contracted_DAS_Fee', inputs: { billed, expected } };
+            } else {
+              let L = num(m.length ? row[m.length] : 0);
+              let W = num(m.width ? row[m.width] : 0);
+              let H = num(m.height ? row[m.height] : 0);
+              let actualWt = num(m.actualWeight ? row[m.actualWeight] : 0);
+
+              if ((!L || !W || !H) && sku && state.skuMaster.has(sku)) {
+                const master = state.skuMaster.get(sku);
+                L = master.L; W = master.W; H = master.H;
+                if (!actualWt) actualWt = master.weight;
+              }
+
+              if (!L || !W || !H) {
+                severity = 'Unverifiable';
+                finding = 'DIM Variance Unverifiable (Missing Container Metrics)';
+                trace = { formula: 'DIM = (L × W × H) / Divisor', inputs: { note: 'Missing L/W/H; upload SKU Master CSV' } };
+              } else {
+                const dimWt = Math.ceil((L * W * H) / rc.dimDivisor);
+                const billableWt = Math.max(actualWt, dimWt);
+                const billedWt = num(m.billedWeight ? row[m.billedWeight] : billableWt);
+                const ratePerLb = num(m.carrierRatePerLb ? row[m.carrierRatePerLb] : (billedWt > 0 ? billed / billedWt : 0));
+
+                if (billedWt > billableWt && ratePerLb > 0) {
+                  expected = round2(billableWt * ratePerLb);
+                  const delta = round2(billed - expected);
+                  if (delta > 0.01) {
+                    leakDim = round2(leakDim + delta);
+                    severity = 'Critical Discrepancy';
+                    finding = `DIM jump: billed ${billedWt} lb vs. ${billableWt} lb (${L}×${W}×${H}/${rc.dimDivisor})`;
+                  }
+                }
+                trace = {
+                  formula: 'DIM_Weight = ceil((L × W × H) / Divisor); Expected = max(Actual, DIM) × Rate/lb',
+                  inputs: { L, W, H, divisor: rc.dimDivisor, dimWt, actualWt, billableWt, billedWt, billed, expected }
+                };
+              }
+            }
+          }
+          // ENGINE 4: Pass-Through Margin & Minimum Floor
+          else if (rawCat.includes('surcharge') || rawCat.includes('pass') || rawCat.includes('fuel') || rawCat.includes('residential') || rawCat.includes('minimum') || rawCat.includes('admin')) {
+            engine = 'Pass-Through';
+            if (rawCat.includes('minimum') || desc.toLowerCase().includes('minimum')) {
+              expected = 0; // evaluated post-loop against total gross activity
+              trace = { formula: 'Redundant Minimum Fee = $0 if Gross_Activity >= Monthly_Floor', inputs: { floor: rc.minSpendFloor, billed } };
+            } else {
+              const baseSurcharge = num(m.baseSurcharge ? row[m.baseSurcharge] : 0);
+              if (baseSurcharge > 0) {
+                expected = round2(baseSurcharge * (1 + rc.passThroughPct / 100));
+                const delta = round2(billed - expected);
+                if (delta > 0.01) {
+                  leakPass = round2(leakPass + delta);
+                  severity = 'Surcharge Anomaly';
+                  finding = `Unauthorized pass-through margin: billed $${billed.toFixed(2)} vs. cost+$${rc.passThroughPct}% ($${expected.toFixed(2)})`;
+                }
+                trace = {
+                  formula: 'Expected = Base_Surcharge × (1 + Contracted_Markup_%)',
+                  inputs: { baseSurcharge, markupPct: rc.passThroughPct, billed, expected }
+                };
+              }
+            }
+          }
+
+          const variance = round2(billed - expected);
+          const variancePct = expected > 0 ? round2((variance / expected) * 100) : (variance > 0 ? 100 : 0);
+
+          totalBilled = round2(totalBilled + billed);
+          totalExpected = round2(totalExpected + expected);
+
+          results.push({
+            index: i,
+            lineId,
+            orderId,
+            engine,
+            desc,
+            sku,
+            billed,
+            expected,
+            variance,
+            variancePct,
+            severity,
+            finding,
+            trace
+          });
+        }
+
+        // Post-loop Engine 4 Minimum Spend Floor check
+        for (const r of results) {
+          if (r.engine === 'Pass-Through' && r.desc.toLowerCase().includes('minimum')) {
+            if (totalExpected >= rc.minSpendFloor && r.billed > 0) {
+              r.expected = 0;
+              r.variance = r.billed;
+              r.variancePct = 100;
+              r.severity = 'Critical Discrepancy';
+              r.finding = `Redundant minimum admin fee: gross activity ($${totalExpected.toLocaleString()}) exceeds $${rc.minSpendFloor.toLocaleString()} floor`;
+              leakPass = round2(leakPass + r.billed);
+            } else {
+              r.expected = r.billed;
+              r.variance = 0;
+              r.variancePct = 0;
+              r.severity = 'Verified';
+            }
+          }
+        }
+
+        const totalVariance = round2(totalBilled - totalExpected);
+        const variancePct = totalBilled > 0 ? round2((totalVariance / totalBilled) * 100) : 0;
+
+        state.auditResults = results;
+        state.summary = {
+          billed: totalBilled,
+          expected: totalExpected,
+          variance: totalVariance,
+          variancePct,
+          annualized: round2(totalVariance * 12),
+          leaks: {
+            storage: leakStorage,
+            pick: leakPick,
+            dim: leakDim,
+            passThrough: leakPass
+          }
+        };
+
+        renderTelemetry();
+        renderLeakageBreakdown();
+        renderLedger();
+      }
+
+      /* =========================================================
+       * 7. RENDERING & UI HELPERS
+       * ========================================================= */
+      function fmtMoney(n) {
+        return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+      }
+
+      function renderTelemetry() {
+        const s = state.summary;
+        document.getElementById('metricBilled').textContent = fmtMoney(s.billed);
+        document.getElementById('metricRowsCount').textContent = `${state.auditResults.length} line items audited`;
+        document.getElementById('metricExpected').textContent = fmtMoney(s.expected);
+        document.getElementById('metricVariance').textContent = fmtMoney(s.variance);
+        document.getElementById('metricVariancePct').textContent = `${s.variancePct.toFixed(2)}% overbilling`;
+        document.getElementById('metricAnnualized').textContent = fmtMoney(s.annualized);
+      }
+
+      function renderLeakageBreakdown() {
+        const l = state.summary.leaks;
+        const total = Math.max(0.01, state.summary.variance);
+        document.getElementById('leakStorageVal').textContent = fmtMoney(l.storage);
+        document.getElementById('leakPickVal').textContent = fmtMoney(l.pick);
+        document.getElementById('leakDimVal').textContent = fmtMoney(l.dim);
+        document.getElementById('leakPassVal').textContent = fmtMoney(l.passThrough);
+
+        document.getElementById('leakStorageBar').style.width = Math.min(100, (l.storage / total) * 100).toFixed(1) + '%';
+        document.getElementById('leakPickBar').style.width = Math.min(100, (l.pick / total) * 100).toFixed(1) + '%';
+        document.getElementById('leakDimBar').style.width = Math.min(100, (l.dim / total) * 100).toFixed(1) + '%';
+        document.getElementById('leakPassBar').style.width = Math.min(100, (l.passThrough / total) * 100).toFixed(1) + '%';
+      }
+
+      function getFilteredResults() {
+        const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+        const cat = document.getElementById('filterCategory').value;
+        const sev = document.getElementById('filterSeverity').value;
+        const flaggedOnly = document.getElementById('filterFlaggedOnly').checked;
+
+        return state.auditResults.filter(r => {
+          if (flaggedOnly && r.variance <= 0.01 && r.severity !== 'Unverifiable') return false;
+          if (cat !== 'ALL' && r.engine !== cat) return false;
+          if (sev !== 'ALL' && r.severity !== sev) return false;
+          if (q) {
+            const hay = `${r.lineId} ${r.orderId} ${r.sku} ${r.desc} ${r.finding}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function severityBadgeClass(sev) {
+        if (sev === 'Critical Discrepancy') return 'badge-critical';
+        if (sev === 'Surcharge Anomaly' || sev === 'Unverifiable') return 'badge-anomaly';
+        if (sev === 'Tier Mismatch') return 'badge-mismatch';
+        return 'badge-ok';
+      }
+
+      function renderLedger() {
+        const tbody = document.getElementById('ledgerBody');
+        const filtered = getFilteredResults();
+        const visible = filtered.slice(0, 200);
+
+        if (!state.auditResults.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-10 text-sm" style="color: var(--text-muted);">Click <strong>"Load Sample $48K 3PL Invoice"</strong> or upload a WMS CSV export to run a deterministic audit.</td></tr>';
+          document.getElementById('ledgerShowingText').textContent = 'Showing 0 of 0 rows';
+          return;
+        }
+
+        if (!visible.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-sm" style="color: var(--text-muted);">No rows match the current filter criteria.</td></tr>';
+          document.getElementById('ledgerShowingText').textContent = `Showing 0 of ${state.auditResults.length} rows`;
+          return;
+        }
+
+        tbody.innerHTML = visible.map(r => `
+          <tr data-row-idx="${r.index}">
+            <td class="font-mono-num font-semibold whitespace-nowrap">${escapeHtml(r.lineId)}</td>
+            <td class="whitespace-nowrap" style="color: var(--text-muted);">${escapeHtml(r.engine)}</td>
+            <td class="font-mono-num whitespace-nowrap">${fmtMoney(r.billed)}</td>
+            <td class="font-mono-num whitespace-nowrap" style="color: var(--text-secondary);">${fmtMoney(r.expected)}</td>
+            <td class="font-mono-num font-bold whitespace-nowrap" style="color: ${r.variance > 0.01 ? 'var(--accent-rose)' : 'var(--emerald-bright)'};">${fmtMoney(r.variance)}</td>
+            <td><span class="badge ${severityBadgeClass(r.severity)}">${escapeHtml(r.severity)}</span></td>
+            <td class="max-w-xs truncate" title="${escapeHtml(r.finding)}" style="color: var(--text-muted);">${escapeHtml(r.finding)}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('ledgerShowingText').textContent = `Showing ${visible.length} of ${filtered.length} matching rows (${state.auditResults.length} total)`;
+
+        tbody.querySelectorAll('tr[data-row-idx]').forEach(tr => {
+          tr.addEventListener('click', () => {
+            const idx = parseInt(tr.dataset.rowIdx, 10);
+            const item = state.auditResults.find(x => x.index === idx);
+            if (item) openRowModal(item);
+          });
+        });
+      }
+
+      /* =========================================================
+       * 8. SYNTHETIC SAMPLE ($48,250 BASELINE -> $3,420 VARIANCE)
+       * ========================================================= */
+      function buildSyntheticSampleRows() {
+        const rows = [];
+        // 1. Storage rows (Peak vs Daily Avg): Billed $6,280.00, Expected $5,000.00 -> $1,280.00 Variance
+        // 4 storage lines: 2 peak-billed pallet lines + 2 compliant bin lines
+        rows.push({
+          Line_ID: 'STR-001', Order_ID: 'FACILITY-NJ1', Category: 'Storage - Pallet',
+          Description: 'Inbound Q4 Peak Snapshot Allocation', Storage_Type: 'Pallet',
+          Daily_Avg_Units: '160', Peak_Units: '216', Billed_Amount: '4280.00',
+          Recipient_Name: 'Warehouse Ops', Street_Address: '100 Logistics Pkwy, Edison NJ', Email: 'billing@3plpartner.example', Phone: '555-019-4821'
+        });
+        rows.push({
+          Line_ID: 'STR-002', Order_ID: 'FACILITY-NJ1', Category: 'Storage - Pallet',
+          Description: 'Overflow Pallet Rack Snapshot', Storage_Type: 'Pallet',
+          Daily_Avg_Units: '40', Peak_Units: '64', Billed_Amount: '1280.00',
+          Recipient_Name: 'Warehouse Ops', Street_Address: '100 Logistics Pkwy, Edison NJ', Email: 'billing@3plpartner.example', Phone: '555-019-4821'
+        });
+        rows.push({
+          Line_ID: 'STR-003', Order_ID: 'FACILITY-NJ1', Category: 'Storage - Bin',
+          Description: 'Active Pick Bin Daily Average', Storage_Type: 'Bin',
+          Daily_Avg_Units: '100', Peak_Units: '100', Billed_Amount: '360.00',
+          Recipient_Name: 'Warehouse Ops', Street_Address: '100 Logistics Pkwy, Edison NJ', Email: 'billing@3plpartner.example', Phone: '555-019-4821'
+        });
+        rows.push({
+          Line_ID: 'STR-004', Order_ID: 'FACILITY-TX2', Category: 'Storage - Bin',
+          Description: 'Secondary Pick Bin Daily Average', Storage_Type: 'Bin',
+          Daily_Avg_Units: '100', Peak_Units: '100', Billed_Amount: '360.00',
+          Recipient_Name: 'Warehouse Ops', Street_Address: '450 Freight Way, Dallas TX', Email: 'billing@3plpartner.example', Phone: '555-019-4822'
+        });
+        // Check Storage math:
+        // STR-001 Expected: 160 * 0.75 * 30 = 3600.00 (Billed 4280 -> +680)
+        // STR-002 Expected: 40 * 0.75 * 30 = 900.00 (Billed 1280 -> +380) -> Wait: 680 + 380 = 1060. Let's make STR-001 4500.00 (+900) and STR-002 1280.00 (+380) => 900 + 380 = $1,280.00 exact!
+        rows[0].Billed_Amount = '4500.00';
+        // Adjust STR-003/004 so total storage billed = 4500 + 1280 + 360 + 360 = 6500, expected = 3600 + 900 + 360 + 360 = 5220, variance = 1280.00!
+
+        // 2. Pick Fee rows (40 rows):
+        // 20 flagged pick rows with $57.00 variance each = $1,140.00 exact!
+        // 20 compliant pick rows
+        // Expected per 3-unit order: 2.10 + 2 * 0.45 = $3.00.
+        // Wait: 20 rows * $57.00 would be huge for single B2C orders; let's do 38 flagged pick rows * $30.00? Or 57 rows * $20.00?
+        // Even more realistic: 30 flagged B2B/bundle pick rows (e.g., 10-unit orders expected 2.10 + 9*0.45 = $6.15, billed as kitting $44.15 -> $38.00 variance * 30 = $1,140.00!).
+        for (let i = 1; i <= 30; i++) {
+          rows.push({
+            Line_ID: `PCK-${String(i).padStart(3, '0')}`,
+            Order_ID: `ORD-${10400 + i}`,
+            Category: 'Pick Fee - Kitting',
+            Description: 'Promotional Bundle Misclassified as Kitting',
+            Units: '10',
+            Billed_Amount: '44.15',
+            Recipient_Name: `Customer ${i}`,
+            Street_Address: `${100 + i} Market St, Austin TX`,
+            Email: `buyer${i}@shopper.example`,
+            Phone: `512-555-${String(1000 + i)}`
+          });
+        }
+        // 46 compliant pick rows (2-unit orders: 2.10 + 0.45 = $2.55? Let's keep round totals so total billed = $48,250.00!)
+        // Let's track running totals carefully!
+        // Storage billed = 6500.00, expected = 5220.00 (var 1280.00)
+        // Pick flagged (30 rows): billed = 30 * 44.15 = 1324.50, expected = 30 * 6.15 = 184.50 (var 1140.00)
+
+        // 3. DIM & Zone rows:
+        // 20 DIM weight jump rows: 12x10x8 / 139 = 6.9 -> ceil 7 lb, billed 10 lb @ $10.00/lb = $100.00 billed vs $70.00 expected ($30.00 variance * 20 = $600.00).
+        for (let i = 1; i <= 20; i++) {
+          rows.push({
+            Line_ID: `DIM-${String(i).padStart(3, '0')}`,
+            Order_ID: `ORD-${10500 + i}`,
+            Category: 'Parcel - DIM',
+            Description: 'Outbound Ground Parcel DIM Tier',
+            Length: '12', Width: '10', Height: '8',
+            Actual_Weight: '4', Billed_Weight: '10', Rate_Per_LB: '10.00',
+            Billed_Amount: '100.00',
+            Recipient_Name: `Buyer ${i}`,
+            Street_Address: `${200 + i} Pine Ave, Seattle WA`,
+            Email: `dim${i}@shopper.example`,
+            Phone: `206-555-${String(2000 + i)}`
+          });
+        }
+        // 20 DAS surcharge rows: billed $6.45 vs contracted $3.95 ($2.50 variance * 20 = $50.00)
+        for (let i = 1; i <= 20; i++) {
+          rows.push({
+            Line_ID: `DAS-${String(i).padStart(3, '0')}`,
+            Order_ID: `ORD-${10600 + i}`,
+            Category: 'Parcel - DAS',
+            Surcharge_Type: 'DAS',
+            Description: 'Delivery Area Surcharge',
+            Billed_Amount: '6.45',
+            Recipient_Name: `Buyer ${i}`,
+            Street_Address: `${300 + i} Oak Rd, Denver CO`,
+            Email: `das${i}@shopper.example`,
+            Phone: `303-555-${String(3000 + i)}`
+          });
+        }
+
+        // 4. Pass-Through Margin rows:
+        // 10 Fuel/Residential pass-through rows: Base $100.00, Contracted +3% = $103.00, Billed $118.00 ($15.00 variance * 10 = $150.00)
+        // Plus 1 redundant Monthly Minimum Admin Fee = $200.00
+        // Total DIM + Pass-Through = 600 + 50 + 150 + 200 = $1,000.00!
+        // Total Variance = 1280 + 1140 + 1000 = $3,420.00!
+        for (let i = 1; i <= 10; i++) {
+          rows.push({
+            Line_ID: `PAS-${String(i).padStart(3, '0')}`,
+            Order_ID: `ORD-${10700 + i}`,
+            Category: 'Pass-Through Surcharge',
+            Description: 'Carrier Fuel & Residential Pass-Through',
+            Base_Surcharge: '100.00',
+            Billed_Amount: '118.00',
+            Recipient_Name: `Buyer ${i}`,
+            Street_Address: `${400 + i} Elm Blvd, Chicago IL`,
+            Email: `pas${i}@shopper.example`,
+            Phone: `312-555-${String(4000 + i)}`
+          });
+        }
+        rows.push({
+          Line_ID: 'MIN-001',
+          Order_ID: 'ACCOUNT-FEE',
+          Category: 'Minimum Spend Admin',
+          Description: 'Monthly Minimum Account Admin Fee',
+          Billed_Amount: '200.00',
+          Recipient_Name: 'Accounts Payable',
+          Street_Address: '100 Logistics Pkwy, Edison NJ',
+          Email: 'ap@brand.example',
+          Phone: '555-019-9999'
+        });
+
+        // Current billed sum so far:
+        // Storage: 6500.00
+        // Pick flagged: 1324.50
+        // DIM: 2000.00
+        // DAS: 129.00
+        // Pass-Through: 1180.00 + 200.00 = 1380.00
+        // Subtotal = 11333.50.
+        // Remaining needed to hit exact $48,250.00 = 48250.00 - 11333.50 = $36,916.50 across 65 compliant rows (total 150 rows!).
+        // Current row count: 4 + 30 + 20 + 20 + 10 + 1 = 85 rows. Need 65 compliant rows!
+        // 64 compliant pick/parcel rows + 1 large compliant line or 65 compliant parcel rows averaging ~$567.95?
+        // Let's make 65 compliant parcel/fulfillment rows: 64 rows at $560.00 ($35,840.00) + 1 row at $1,076.50 = $36,916.50!
+        for (let i = 1; i <= 65; i++) {
+          const amt = i === 65 ? '1076.50' : '560.00';
+          rows.push({
+            Line_ID: `FUL-${String(i).padStart(3, '0')}`,
+            Order_ID: `BATCH-${2000 + i}`,
+            Category: 'Linehaul - Verified',
+            Description: 'Verified Zone-Skip Linehaul Batch',
+            Billed_Amount: amt,
+            Recipient_Name: `DC Receiver ${i}`,
+            Street_Address: `${500 + i} Commerce Dr, Newark NJ`,
+            Email: `dc${i}@carrier.example`,
+            Phone: `973-555-${String(5000 + i)}`
+          });
+        }
+
+        return rows;
+      }
+
+      function ingestParsedData(rawRows, rawHeaders, wmsLabel) {
+        const { cleanRows, cleanHeaders, scrubbedFields } = scrubPII(rawRows, rawHeaders);
+        state.rawRows = cleanRows;
+        state.rawHeaders = cleanHeaders;
+        state.columnMap = detectColumnMap(cleanHeaders);
+        state.piiScrubbedCount = scrubbedFields;
+        state.wmsLabel = wmsLabel || detectWmsSchema(cleanHeaders);
+
+        document.getElementById('wmsDetectedBadge').textContent = state.wmsLabel;
+        document.getElementById('piiStatusText').textContent = `PII Cleansed: ${scrubbedFields} sensitive fields purged`;
+
+        renderColumnMappingUI();
+        runDeterministicAudit();
+      }
+
+      /* =========================================================
+       * 9. CSV / PASTE / JSON IMPORT & EXPORT HANDLERS
+       * ========================================================= */
+      function handleInvoiceFile(file) {
+        if (!file) return;
+        Papa.parse(file, {
+          header: true,
+          skipEmptyLines: true,
+          complete: (res) => {
+            if (!res.data || !res.data.length) {
+              showToast('No rows found in CSV file.');
+              return;
+            }
+            ingestParsedData(res.data, res.meta.fields || Object.keys(res.data[0]));
+            showToast(`Audited ${res.data.length} rows locally (Zero network transfer).`);
+          }
+        });
+      }
+
+      function handleSkuFile(file) {
+        if (!file) return;
+        Papa.parse(file, {
+          header: true,
+          skipEmptyLines: true,
+          complete: (res) => {
+            state.skuMaster.clear();
+            for (const r of (res.data || [])) {
+              const sku = String(r.SKU || r.sku || r.Item_SKU || '').trim();
+              if (!sku) continue;
+              state.skuMaster.set(sku, {
+                L: num(r.Length || r.L || r.length),
+                W: num(r.Width || r.W || r.width),
+                H: num(r.Height || r.H || r.height),
+                weight: num(r.Weight || r.Net_Weight || r.weight)
+              });
+            }
+            document.getElementById('skuFileLabel').textContent = `${state.skuMaster.size} SKUs Loaded`;
+            if (state.rawRows.length) runDeterministicAudit();
+            showToast(`Loaded ${state.skuMaster.size} SKU dimension records.`);
+          }
+        });
+      }
+
+      function generateQbrMemo() {
+        const s = state.summary;
+        const rc = getRateCard();
+        const dateStr = new Date().toISOString().slice(0, 10);
+        return [
+          'FORMAL QBR AUDIT DISCREPANCY NOTICE',
+          `DATE: ${dateStr}`,
+          `PROFILE: ${rc.profileName}`,
+          'TO: [3PL Account Management Team]',
+          'REGARDING: Billing Variance Audit — Master Service Agreement Reconciliation',
+          '',
+          'This dispatch provides notice of itemized billing variances identified during',
+          'reconciliation of invoice billing records against our active rate schedule.',
+          '',
+          'SUMMARY OF RECONCILIATION FINDINGS:',
+          `- Gross Transaction Volume Audited: ${fmtMoney(s.billed)}`,
+          `- Verified Contractual Obligation: ${fmtMoney(s.expected)}`,
+          `- Net Identified Discrepancy: ${fmtMoney(s.variance)} (${s.variancePct.toFixed(2)}% Variance)`,
+          `- Annualized Run-Rate EBITDA Impact: ${fmtMoney(s.annualized)}`,
+          '',
+          'PRIMARY LEAKAGE CATEGORIES:',
+          `1. Peak Storage Over-Allocation: ${fmtMoney(s.leaks.storage)} (Billed at peak snapshot vs. daily mean)`,
+          `2. Pick Fee Order Tiering: ${fmtMoney(s.leaks.pick)} (Additional unit pick fees misapplied)`,
+          `3. DIM Divisor / Weight & Zone Jumps: ${fmtMoney(s.leaks.dim)} (Invoiced at incorrect dimensional/DAS thresholds)`,
+          `4. Carrier Pass-Through & Floor Fees: ${fmtMoney(s.leaks.passThrough)} (Unauthorized margin or redundant minimum fee)`,
+          '',
+          'A full line-item reconciliation CSV is attached. Please confirm receipt and adjust',
+          'the billing ledger accordingly, or issue an itemized credit memo within 5 business days.'
+        ].join('\n');
+      }
+
+      function exportVarianceCsv() {
+        const flagged = state.auditResults.filter(r => r.variance > 0.01 || r.severity === 'Unverifiable');
+        if (!flagged.length) {
+          showToast('No flagged variances to export.');
+          return;
+        }
+        const csv = Papa.unparse(flagged.map(r => ({
+          Line_ID: r.lineId,
+          Order_ID: r.orderId,
+          Audit_Engine: r.engine,
+          Description: r.desc,
+          Billed_USD: r.billed.toFixed(2),
+          Expected_USD: r.expected.toFixed(2),
+          Variance_USD: r.variance.toFixed(2),
+          Variance_Pct: r.variancePct.toFixed(2),
+          Severity: r.severity,
+          Audit_Finding: r.finding
+        })));
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `3pl-variance-audit-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${flagged.length} variance rows to CSV.`);
+      }
+
+      function exportRateCardJson() {
+        const rc = getRateCard();
+        const blob = new Blob([JSON.stringify(rc, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '3pl-msa-rate-card.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported MSA Rate-Card JSON.');
+      }
+
+      function openQbrModal() {
+        document.getElementById('qbrMemoText').value = generateQbrMemo();
+        document.getElementById('qbrModal').classList.add('is-open');
+      }
+
+      function openRowModal(item) {
+        const body = document.getElementById('rowModalBody');
+        const inputsHtml = item.trace && item.trace.inputs
+          ? Object.entries(item.trace.inputs).map(([k, v]) => `
+              <div class="flex justify-between py-1 border-b" style="border-color: var(--glass-border);">
+                <span style="color: var(--text-muted);">${escapeHtml(k)}</span>
+                <span class="font-mono-num font-semibold" style="color: var(--text-main);">${escapeHtml(String(v))}</span>
+              </div>
+            `).join('')
+          : '<div style="color: var(--text-dim);">No secondary formula inputs recorded.</div>';
+
+        body.innerHTML = `
+          <div class="subcard p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-num font-bold text-sm">${escapeHtml(item.lineId)} · ${escapeHtml(item.orderId)}</span>
+              <span class="badge ${severityBadgeClass(item.severity)}">${escapeHtml(item.severity)}</span>
+            </div>
+            <div style="color: var(--text-muted);">${escapeHtml(item.finding)}</div>
+          </div>
+          <div class="subcard p-3">
+            <div class="text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--emerald-bright);">Deterministic Formula</div>
+            <div class="font-mono-num text-xs" style="color: var(--text-secondary);">${escapeHtml((item.trace && item.trace.formula) || 'Billed == Expected')}</div>
+          </div>
+          <div class="subcard p-3">${inputsHtml}</div>
+        `;
+        document.getElementById('rowModal').classList.add('is-open');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-visible'), 3200);
+      }
+
+      /* =========================================================
+       * 10. EVENT WIRING & INITIALIZATION
+       * ========================================================= */
+      document.getElementById('btnLoadSample').addEventListener('click', () => {
+        const sampleRows = buildSyntheticSampleRows();
+        const headerSet = new Set();
+        sampleRows.forEach(r => Object.keys(r).forEach(k => headerSet.add(k)));
+        const headers = Array.from(headerSet);
+        ingestParsedData(sampleRows, headers, 'Sample $48.25K Invoice');
+        showToast('Loaded $48,250.00 synthetic invoice — $3,420.00 variance detected.');
+      });
+
+      const dropzone = document.getElementById('invoiceDropzone');
+      const fileInput = document.getElementById('invoiceFileInput');
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('drag-over');
+        if (e.dataTransfer.files.length) handleInvoiceFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener('change', (e) => handleInvoiceFile(e.target.files[0]));
+      document.getElementById('skuFileInput').addEventListener('change', (e) => handleSkuFile(e.target.files[0]));
+
+      document.getElementById('btnTogglePaste').addEventListener('click', () => {
+        document.getElementById('pasteContainer').classList.toggle('hidden');
+      });
+      document.getElementById('btnParsePasted').addEventListener('click', () => {
+        const raw = document.getElementById('pasteTextarea').value.trim();
+        if (!raw) return;
+        const res = Papa.parse(raw, { header: true, skipEmptyLines: true });
+        if (res.data && res.data.length) {
+          ingestParsedData(res.data, res.meta.fields || Object.keys(res.data[0]), 'Pasted Table');
+          showToast(`Parsed ${res.data.length} pasted rows.`);
+        }
+      });
+
+      RATE_INPUT_IDS.forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          saveRateCardToDB(getRateCard());
+          if (state.rawRows.length) runDeterministicAudit();
+        });
+      });
+
+      document.getElementById('btnSaveRateCard').addEventListener('click', async () => {
+        await saveRateCardToDB(getRateCard());
+        showToast('MSA Rate-Card profile saved to IndexedDB.');
+      });
+
+      document.getElementById('btnExportConfig').addEventListener('click', exportRateCardJson);
+      document.getElementById('btnExportConfigTop').addEventListener('click', exportRateCardJson);
+
+      document.getElementById('importConfigInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            applyRateCardToUI(parsed);
+            await saveRateCardToDB(getRateCard());
+            if (state.rawRows.length) runDeterministicAudit();
+            showToast('Imported MSA Rate-Card JSON.');
+          } catch (_) {
+            showToast('Invalid JSON rate-card file.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      ['filterSearch', 'filterCategory', 'filterSeverity', 'filterFlaggedOnly'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderLedger);
+        document.getElementById(id).addEventListener('change', renderLedger);
+      });
+
+      document.getElementById('btnOpenQbr').addEventListener('click', openQbrModal);
+      document.getElementById('btnQbrTop').addEventListener('click', openQbrModal);
+      document.getElementById('btnCloseQbr').addEventListener('click', () => document.getElementById('qbrModal').classList.remove('is-open'));
+      document.getElementById('qbrModal').addEventListener('click', (e) => {
+        if (e.target.id === 'qbrModal') e.currentTarget.classList.remove('is-open');
+      });
+
+      document.getElementById('btnCopyQbr').addEventListener('click', async () => {
+        const text = document.getElementById('qbrMemoText').value;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('QBR Dispute Brief copied to clipboard.');
+        } catch (_) {
+          document.getElementById('qbrMemoText').select();
+          document.execCommand('copy');
+          showToast('QBR Dispute Brief copied.');
+        }
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', exportVarianceCsv);
+      document.getElementById('btnDownloadCsvFromModal').addEventListener('click', exportVarianceCsv);
+
+      document.getElementById('btnCloseRowModal').addEventListener('click', () => document.getElementById('rowModal').classList.remove('is-open'));
+      document.getElementById('rowModal').addEventListener('click', (e) => {
+        if (e.target.id === 'rowModal') e.currentTarget.classList.remove('is-open');
+      });
+
+      /* Mobile Thumb Dock scroll reveal */
+      const mobileBar = document.getElementById('mobileThumbBar');
+      let thumbMounted = false;
+      function updateMobileThumbBar() {
+        const isMobile = window.innerWidth < 768;
+        const shouldShow = isMobile && window.scrollY > 220;
+        if (shouldShow && !thumbMounted) {
+          thumbMounted = true;
+          mobileBar.classList.add('is-mounted');
+          requestAnimationFrame(() => mobileBar.classList.add('is-visible'));
+        } else if (!shouldShow && thumbMounted) {
+          thumbMounted = false;
+          mobileBar.classList.remove('is-visible');
+          setTimeout(() => { if (!thumbMounted) mobileBar.classList.remove('is-mounted'); }, 260);
+        }
+      }
+      window.addEventListener('scroll', updateMobileThumbBar, { passive: true });
+      window.addEventListener('resize', updateMobileThumbBar, { passive: true });
+
+      document.getElementById('btnMobileSample').addEventListener('click', () => document.getElementById('btnLoadSample').click());
+      document.getElementById('btnMobileQbr').addEventListener('click', openQbrModal);
+      document.getElementById('btnMobileCsv').addEventListener('click', exportVarianceCsv);
+
+      /* Boot: Restore IndexedDB profile */
+      loadRateCardFromDB().then(saved => {
+        if (saved) applyRateCardToUI(saved);
+      });
+    })();
+  </script>
+</body>
+</html>
