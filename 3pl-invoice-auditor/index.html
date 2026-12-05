@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#060A08" id="metaThemeColor">
   <title>3PL Invoice &amp; Rate-Card Variance Auditor</title>
 
@@ -132,6 +132,12 @@
       box-sizing: border-box;
     }
 
+    html {
+      background-color: #060A08;
+    }
+    body {
+      background-color: #060A08;
+    }
     html, body {
       margin: 0;
       padding: 0;
@@ -439,6 +445,11 @@
     input[type="number"] {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 767px) {
+      input, select, textarea {
+        font-size: 16px;
+      }
     }
     input[type="date"],
     input[type="time"],
@@ -964,10 +975,10 @@
               <h2 class="font-display text-base font-bold" style="color: var(--text-main);">Line-Item Discrepancy Ledger</h2>
               <p class="text-xs" style="color: var(--text-muted);">Click any row to inspect the deterministic formula &amp; MSA clause verification</p>
             </div>
-            <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none" style="color: var(--text-secondary);">
-              <input id="filterFlaggedOnly" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-500">
+            <button id="filterFlaggedOnly" type="button" role="switch" aria-checked="true" class="btn btn-secondary min-h-[44px] px-3.5 text-xs">
+              <span id="filterFlaggedDot" class="w-2.5 h-2.5 rounded-full" style="background: var(--emerald-bright);"></span>
               <span>Show Variances Only</span>
-            </label>
+            </button>
           </div>
 
           <!-- Filter Controls -->
@@ -1066,7 +1077,7 @@
           <svg class="pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <textarea id="qbrMemoText" rows="16" class="font-mono-num text-xs leading-relaxed mb-4" readonly></textarea>
+      <textarea id="qbrMemoText" rows="16" class="font-mono-num text-base md:text-xs leading-relaxed mb-4" readonly></textarea>
       <div class="flex flex-wrap items-center justify-end gap-2">
         <button id="btnDownloadCsvFromModal" type="button" class="btn btn-secondary text-xs">Download Variance CSV</button>
         <button id="btnCopyQbr" type="button" class="btn btn-primary text-xs">Copy QBR Brief to Clipboard</button>
@@ -1660,7 +1671,7 @@
         const q = document.getElementById('filterSearch').value.trim().toLowerCase();
         const cat = document.getElementById('filterCategory').value;
         const sev = document.getElementById('filterSeverity').value;
-        const flaggedOnly = document.getElementById('filterFlaggedOnly').checked;
+        const flaggedOnly = document.getElementById('filterFlaggedOnly').getAttribute('aria-checked') === 'true';
 
         return state.auditResults.filter(r => {
           if (flaggedOnly && r.variance <= 0.01 && r.severity !== 'Unverifiable') return false;
@@ -2125,9 +2136,16 @@
         reader.readAsText(file);
       });
 
-      ['filterSearch', 'filterCategory', 'filterSeverity', 'filterFlaggedOnly'].forEach(id => {
+      ['filterSearch', 'filterCategory', 'filterSeverity'].forEach(id => {
         document.getElementById(id).addEventListener('input', renderLedger);
         document.getElementById(id).addEventListener('change', renderLedger);
+      });
+      document.getElementById('filterFlaggedOnly').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        const next = btn.getAttribute('aria-checked') !== 'true';
+        btn.setAttribute('aria-checked', String(next));
+        document.getElementById('filterFlaggedDot').style.background = next ? 'var(--emerald-bright)' : 'var(--text-dim)';
+        renderLedger();
       });
 
       document.getElementById('btnOpenQbr').addEventListener('click', openQbrModal);
