@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#0B1410" id="metaThemeColor">
   <script>
     (function () {
@@ -15,7 +15,10 @@
       } catch (_) {}
       var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
       var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
-      document.documentElement.setAttribute('data-theme', resolved);
+      var bgHex = resolved === 'light' ? '#F3F7F5' : '#060A08';
+      var html = document.documentElement;
+      html.setAttribute('data-theme', resolved);
+      html.style.backgroundColor = bgHex;
       var meta = document.getElementById('metaThemeColor');
       if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#0B1410');
     })();
@@ -145,6 +148,24 @@
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web",
             "url": "https://haroldjpcastro.github.io/ExecSync/",
+            "author": { "@id": "https://haroldjpcastro.github.io/#harold-castro" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 5,
+            "name": "3PL Invoice & Rate-Card Variance Auditor",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://haroldjpcastro.github.io/3pl-invoice-auditor/",
+            "author": { "@id": "https://haroldjpcastro.github.io/#harold-castro" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 6,
+            "name": "Helpdesk AI Double-Billing & Architecture Auditor",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://haroldjpcastro.github.io/helpdesk-ai-auditor/",
             "author": { "@id": "https://haroldjpcastro.github.io/#harold-castro" }
           }
         ]
@@ -1421,7 +1442,7 @@
                 <i data-lucide="arrow-right" width="16" height="16" class="btn-icon-nudge"></i>
               </a>
               <a href="#systems" class="btn btn-ghost">
-                Explore 8 Live Systems
+                Explore 10 Systems
                 <i data-lucide="arrow-down" width="16" height="16"></i>
               </a>
             </div>
@@ -1505,10 +1526,10 @@
           </div>
 
           <div class="filter-tabs" role="tablist" aria-label="Filter systems by category">
-            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (8)</button>
-            <button type="button" class="filter-btn" data-filter="live" role="tab" aria-selected="false">Live Apps</button>
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (10)</button>
+            <button type="button" class="filter-btn" data-filter="live" role="tab" aria-selected="false">Live Apps (6)</button>
             <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">Agentic AI &amp; CX</button>
-            <button type="button" class="filter-btn" data-filter="shopify" role="tab" aria-selected="false">Shopify &amp; Analytics</button>
+            <button type="button" class="filter-btn" data-filter="shopify" role="tab" aria-selected="false">Commerce &amp; 3PL</button>
             <button type="button" class="filter-btn" data-filter="governance" role="tab" aria-selected="false">Governance &amp; Low-Code</button>
           </div>
         </div>
@@ -1650,7 +1671,87 @@
             </div>
           </article>
 
-          <!-- 5. 24/7 Autonomous Agentic Virtual Employee -->
+          <!-- 5. 3PL Invoice & Rate-Card Variance Auditor -->
+          <article class="glass-card specular-card system-card" data-tags="live shopify">
+            <div>
+              <div class="system-top-row">
+                <span class="system-cat">Commerce &amp; 3PL</span>
+                <span class="badge-live">LIVE WEB APP</span>
+              </div>
+              <h3 class="system-title">3PL Invoice &amp; Rate-Card Variance Auditor</h3>
+              <div class="system-metric-callout">
+                Modeled ROI: Recovers 5%–8% structural 3PL variance (~$125K–$320K/yr on $3M spend) · $48,250 live demo
+              </div>
+              <p class="system-copy">
+                Zero-trust client-side contract reconciliation engine catching peak-vs-average storage inflation, DIM-weight overrides ((L×W×H)/139), pick-fee creep, and carrier surcharge markups—exporting formal QBR dispute packages.
+              </p>
+            </div>
+            <div>
+              <div class="stack-pills" style="margin-bottom: 14px;">
+                <span class="stack-pill">HTML/JS</span>
+                <span class="stack-pill">Deterministic Math</span>
+                <span class="stack-pill">Zero-Trust CSV</span>
+                <span class="stack-pill">$0 Infra</span>
+              </div>
+              <div class="system-actions">
+                <a href="https://haroldjpcastro.github.io/3pl-invoice-auditor/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  Launch Live App
+                  <i data-lucide="external-link" width="14" height="14"></i>
+                </a>
+                <button type="button" class="btn btn-ghost btn-sm" data-system-id="threeplauditor">
+                  View Architecture
+                </button>
+                <a href="https://github.com/haroldjpcastro/haroldjpcastro.github.io/tree/main/3pl-invoice-auditor" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: var(--emerald-bright); flex-shrink: 0;">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                  </svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Helpdesk AI Double-Billing & Architecture Auditor -->
+          <article class="glass-card specular-card system-card" data-tags="live ai governance">
+            <div>
+              <div class="system-top-row">
+                <span class="system-cat">Agentic AI &amp; CX</span>
+                <span class="badge-live">LIVE WEB APP</span>
+              </div>
+              <h3 class="system-title">Helpdesk AI Double-Billing &amp; Architecture Auditor</h3>
+              <div class="system-metric-callout">
+                Modeled ROI: Quantifies double-billed seat + AI resolution taxes &amp; 72h reopen bleed vs. BYO-LLM
+              </div>
+              <p class="system-copy">
+                Browser-local helpdesk CSV auditor that strips PII client-side, exposes vendor double-billing and 72-hour ticket reopen bleed, and generates a model-agnostic commerce webhook + LLM replacement blueprint.
+              </p>
+            </div>
+            <div>
+              <div class="stack-pills" style="margin-bottom: 14px;">
+                <span class="stack-pill">HTML/JS</span>
+                <span class="stack-pill">Client PII Strip</span>
+                <span class="stack-pill">Model-Agnostic LLM</span>
+                <span class="stack-pill">$0 Infra</span>
+              </div>
+              <div class="system-actions">
+                <a href="https://haroldjpcastro.github.io/helpdesk-ai-auditor/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  Launch Live App
+                  <i data-lucide="external-link" width="14" height="14"></i>
+                </a>
+                <button type="button" class="btn btn-ghost btn-sm" data-system-id="helpdeskauditor">
+                  View Architecture
+                </button>
+                <a href="https://github.com/haroldjpcastro/helpdesk-ai-auditor" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: var(--emerald-bright); flex-shrink: 0;">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                  </svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. 24/7 Autonomous Agentic Virtual Employee -->
           <article class="glass-card specular-card system-card" data-tags="ai governance">
             <div>
               <div class="system-top-row">
@@ -2046,6 +2147,7 @@
       themeMode = mode;
       const resolved = mode === 'system' ? (sysMedia && sysMedia.matches ? 'light' : 'dark') : mode;
       document.documentElement.setAttribute('data-theme', resolved);
+      document.documentElement.style.backgroundColor = resolved === 'light' ? '#F3F7F5' : '#060A08';
       const metaTheme = document.getElementById('metaThemeColor');
       if (metaTheme) metaTheme.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#0B1410');
 
@@ -2160,6 +2262,24 @@
         flow: ['Executive Decision & Action Intake', 'Live Status Counters & Inline Priority Editing', '1-Click Dispatch to Gmail Web, Outlook Web, or Mail App'],
         guardrails: ['Optimistic inline state validation with zero-friction email routing', 'Single-file portability across GitHub Pages or Google Apps Script', 'Zero recurring SaaS seat fees'],
         stack: ['HTML/CSS/JS', 'Google Apps Script', 'GitHub Pages', '$0 Infra']
+      },
+      threeplauditor: {
+        cat: 'Commerce & 3PL · Live Web App',
+        title: '3PL Invoice & Rate-Card Variance Auditor',
+        bottleneck: 'Bottleneck: 3PL invoices average 5%–8% structural overbilling across storage, DIM weight, pick tiers, and carrier surcharges, while COOs cannot upload confidential MSAs or PII to public AI.',
+        impact: 'Modeled ROI: Recovers ~$125K–$320K/yr in net EBITDA on $3M annual 3PL spend (includes 1-click $48,250 synthetic invoice demo).',
+        flow: ['WMS Line-Item CSV & Contracted Rate-Card Ingest', 'Deterministic Peak/DIM/Pick/Accessorial Audit', 'Dispute Ledger & Formal QBR Dispute Package Export'],
+        guardrails: ['100% browser-local execution—zero rate-card or customer PII leaves the device', 'Flags missing container dimensions explicitly instead of guessing DIM variance', 'Adaptive header alias matching across ShipBob, Extensiv, and ShipHero exports'],
+        stack: ['HTML/CSS/JS', 'Deterministic Math', 'Zero-Trust CSV', 'GitHub Pages']
+      },
+      helpdeskauditor: {
+        cat: 'Agentic AI & CX · Live Web App',
+        title: 'Helpdesk AI Double-Billing & Architecture Auditor',
+        bottleneck: 'Bottleneck: Legacy helpdesks double-charge teams with per-seat licenses plus per-resolution AI fees—and still bill again when unresolved tickets reopen within 72 hours.',
+        impact: 'Modeled ROI: Quantifies vendor double-billing & 72h reopen bleed while blueprinting a lower-cost model-agnostic webhook + BYO-LLM stack.',
+        flow: ['Local Helpdesk CSV Parse + Client-Side PII Stripping', 'Seat + AI Resolution + 72h Reopen Bleed Telemetry', 'Model-Agnostic Commerce Webhook & LLM Blueprint'],
+        guardrails: ['Zero server upload—PII stripped locally in-browser before analysis', 'Model-agnostic architecture avoids single-vendor LLM or helpdesk lock-in', 'Deterministic cost-per-resolution math separated from token estimates'],
+        stack: ['HTML/CSS/JS', 'Client PII Strip', 'Model-Agnostic LLM', 'GitHub Pages']
       },
       virtualemployee: {
         cat: 'Agentic AI & CX · Verified ROI',
