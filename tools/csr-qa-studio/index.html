@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+    })();
+  </script>
+  <title>CSR QA Studio Guide | Customer Support QA Scorecard &amp; Calibration</title>
+  <meta name="description" content="How to score support calls and tickets with weighted rubrics, Agent Skill vs. System/KB root-cause splits, blind reviewer calibration, and coaching exports in your browser.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/tools/csr-qa-studio/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/tools/csr-qa-studio/">
+  <meta property="og:title" content="CSR QA Studio Guide | Customer Support QA Scorecard &amp; Calibration">
+  <meta property="og:description" content="Fictional two-reviewer ticket calibration example showing why KB gaps should not penalize an agent.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSR QA Studio Guide | Customer Support QA Scorecard &amp; Calibration">
+  <meta name="twitter:description" content="Weighted call and ticket QA scorecard with blind calibration and local-first storage.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://haroldjpcastro.github.io/tools/csr-qa-studio/#webpage",
+        "url": "https://haroldjpcastro.github.io/tools/csr-qa-studio/",
+        "name": "CSR QA Studio Guide | Customer Support QA Scorecard & Calibration",
+        "description": "Score support calls and tickets with weighted rubrics, critical-fail flags, reviewer calibration, and coaching exports in your browser.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://haroldjpcastro.github.io/csr-qa-studio/#app",
+        "name": "CSR QA Studio",
+        "url": "https://haroldjpcastro.github.io/csr-qa-studio/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Score support calls and tickets with weighted rubrics, critical-fail flags, reviewer calibration, and coaching exports in your browser.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://haroldjpcastro.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://haroldjpcastro.github.io/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "CSR QA Studio", "item": "https://haroldjpcastro.github.io/tools/csr-qa-studio/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">HC</span><span>Harold Castro</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#systems">Portfolio</a>
+        <a href="/tools/" class="active">Tools &amp; Guides</a>
+        <a href="https://haroldjpcastro.github.io/csr-qa-studio/" target="_blank" rel="noopener noreferrer">Launch App &#8599;</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/tools/">Tools</a><span>/</span>
+      <span aria-current="page">CSR QA Studio</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">CX &amp; Support Ops &middot; QA Scorecard</div>
+      <h1>CSR QA Studio: Customer Support QA Scorecard &amp; Calibration</h1>
+      <p class="lead">
+        Evaluate support calls and tickets using weighted rubrics (Core 8-item or Full 16-item mode), critical-fail toggles, blind two-reviewer calibration, and a root-cause split that keeps broken macros or KB gaps out of the agent&rsquo;s personal score.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://haroldjpcastro.github.io/csr-qa-studio/" target="_blank" rel="noopener noreferrer">Launch CSR QA Studio &#8599;</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=Custom%20Support%20QA%20Rubric%20Inquiry">Ask About a Custom Rubric</a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Who It&rsquo;s For</h2>
+      <p>Heads of CX, support team leads, and BPO/agency QA managers running 5–50+ reps who need a fast <strong>support QA scorecard template</strong> and calibration workflow without paying per-seat QA SaaS licensing.</p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-label">1. Inputs</div>
+          <p>Ticket/call transcript (optional local PII scrubbing), rubric preset (<code>DTC Ecommerce</code>, <code>B2B SaaS</code>, <code>Agency</code>), and item scores.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">2. Steps</div>
+          <p>Tag misses as <code>Agent Skill</code> or <code>System / KB / Bot Fix</code>, then compare two reviewers side by side on divergent criteria.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">3. Output</div>
+          <p>Fair agent score, 1-on-1 coaching plan, separate Ops/KB backlog items, JSON archive, and printable PDF coaching export.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Fictional Two-Reviewer Calibration Example</h2>
+      <p>In this synthetic ticket (order delayed due to outdated macro), two reviewers score the same interaction before calibration.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rubric Criterion</th>
+              <th>Reviewer A</th>
+              <th>Reviewer B</th>
+              <th>Root-Cause Tag</th>
+              <th>Score Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Empathy &amp; Tone</td>
+              <td>Pass</td>
+              <td>Pass</td>
+              <td>&mdash;</td>
+              <td>Included in agent score</td>
+            </tr>
+            <tr>
+              <td>Return Window Accuracy</td>
+              <td>Miss</td>
+              <td>Miss</td>
+              <td><code>System / KB / Bot Fix</code></td>
+              <td><strong>Excluded from denominator</strong> &rarr; routed to Ops/KB backlog</td>
+            </tr>
+            <tr>
+              <td>Clear Next Steps</td>
+              <td>Pass</td>
+              <td>Partial</td>
+              <td><code>Agent Skill</code></td>
+              <td>Divergent item &rarr; discussed in calibration huddle</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Separating <strong>System / KB</strong> failures from <strong>Agent Skill</strong> gaps prevents QA from unfairly penalizing agents for stale documentation or misconfigured bots—and turns QA into a feedback loop for operations.</p>
+    </section>
+
+    <section class="section-card">
+      <h2>Privacy, Sync &amp; Limitations</h2>
+      <ul>
+        <li><strong>Local defaults:</strong> Evaluations are saved in browser <code>localStorage</code> with JSON export/import. Optional Google Drive / Apps Script sync is disabled until configured by the operator.</li>
+        <li><strong>Pattern-based redaction limits:</strong> The client-side scrubber masks common emails, phone numbers, card-like digits, and street addresses, but pattern-based redaction does <strong>not</strong> guarantee full anonymization or regulatory compliance. Always review transcripts before sharing externally.</li>
+      </ul>
+    </section>
+
+    <section class="cta-box">
+      <h2>Want a custom QA rubric and coaching workflow?</h2>
+      <p>I can configure weighted presets, critical-fail rules, Google Sheets/Drive sync, and Chrome Side-Panel workflows matched to your helpdesk and SLAs.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Schedule a CX QA Call</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=Custom%20Support%20QA%20Rubric%20Inquiry">Email Harold</a>
+      </div>
+    </section>
+
+    <h2>Related CX Guides</h2>
+    <div class="pill-list">
+      <a class="pill" href="/tools/helpdesk-ai-auditor/">Helpdesk AI Auditor &rarr;</a>
+      <a class="pill" href="/tools/emerald-kanban/">EmeraldFlow Kanban &rarr;</a>
+      <a class="pill" href="/tools/">All 9 Tools &rarr;</a>
+    </div>
+
+    <footer class="footer">
+      <span><a href="/">Harold Castro</a> &middot; <a href="/tools/">Tools &amp; Guides</a></span>
+      <span><a href="https://github.com/haroldjpcastro/csr-qa-studio" target="_blank" rel="noopener noreferrer">Source Repository</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('app_theme', next); } catch (_) {}
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#F3F7F5' : '#060A08');
+      });
+    })();
+  </script>
+</body>
+</html>

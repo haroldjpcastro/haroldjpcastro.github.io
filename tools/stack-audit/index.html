@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+    })();
+  </script>
+  <title>StackAudit Guide | SaaS Spend Audit from Bank CSV &amp; Roadmap</title>
+  <meta name="description" content="How to audit recurring SaaS subscriptions from bank CSVs, flag overlapping categories, and build a realistic 30-day keep, cut, or replace roadmap for your team.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/tools/stack-audit/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/tools/stack-audit/">
+  <meta property="og:title" content="StackAudit Guide | SaaS Spend Audit from Bank CSV &amp; Roadmap">
+  <meta property="og:description" content="Synthetic agency spend table and 30-day keep, cut, or replace roadmap with honest migration and maintenance assumptions.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="StackAudit Guide | SaaS Spend Audit from Bank CSV &amp; Roadmap">
+  <meta name="twitter:description" content="Review subscription spend from CSVs and plan software stack rationalization for small teams.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://haroldjpcastro.github.io/tools/stack-audit/#webpage",
+        "url": "https://haroldjpcastro.github.io/tools/stack-audit/",
+        "name": "StackAudit Guide | SaaS Spend Audit from Bank CSV & Roadmap",
+        "description": "Review subscription spend from CSVs, spot overlapping tools, and build a keep, cut, or replace plan for your team.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://haroldjpcastro.github.io/stack-audit/#app",
+        "name": "StackAudit",
+        "url": "https://haroldjpcastro.github.io/stack-audit/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Review subscription spend from CSVs, spot overlapping tools, and build a keep, cut, or replace plan for your team.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://haroldjpcastro.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://haroldjpcastro.github.io/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "StackAudit", "item": "https://haroldjpcastro.github.io/tools/stack-audit/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">HC</span><span>Harold Castro</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#systems">Portfolio</a>
+        <a href="/tools/" class="active">Tools &amp; Guides</a>
+        <a href="https://haroldjpcastro.github.io/stack-audit/" target="_blank" rel="noopener noreferrer">Launch App &#8599;</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/tools/">Tools</a><span>/</span>
+      <span aria-current="page">StackAudit</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">Governance &amp; Ops &middot; SaaS Stack Rationalization</div>
+      <h1>StackAudit: SaaS Subscription Audit Calculator &amp; CSV Rationalizer</h1>
+      <p class="lead">
+        Drop a bank or card CSV export—or load a team preset—to categorize recurring software charges, highlight overlapping tool categories, and draft a phased 30-day <strong>Keep, Cut, or Replace</strong> roadmap directly in your browser.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://haroldjpcastro.github.io/stack-audit/" target="_blank" rel="noopener noreferrer">Launch StackAudit &#8599;</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=SaaS%20Stack%20Audit%20%26%20Replacement%20Scoping">Ask About a Stack Audit</a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Who It&rsquo;s For</h2>
+      <p>Founder-led SMBs, agencies, and Operations Directors performing <strong>software stack rationalization for small teams</strong> using card statements or expense exports without connecting bank credentials.</p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-label">1. Inputs</div>
+          <p>Bank/card CSV export (parsed in browser memory with local PII scrubbing) or built-in Quick Stack Builder presets.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">2. Steps</div>
+          <p>Vendor names are normalized into categories to spot duplicate tools and assign Keep / Cut / Replace actions.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">3. Output</div>
+          <p>Annualized spend summary, phased Week 1–4 execution roadmap, Markdown summary, and instant PDF export.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Synthetic Small-Agency Spend Example</h2>
+      <p>Fictional 2-person agency ledger illustrating how categories and next steps are structured before verifying active seat logs.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Synthetic Spend / Mo</th>
+              <th>Verdict Candidate</th>
+              <th>Verification Step Before Cutting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Two overlapping PM boards</td>
+              <td class="num">$140</td>
+              <td>Consolidate / Replace</td>
+              <td>Check active projects &amp; external client shares</td>
+            </tr>
+            <tr>
+              <td>Simple webhook connector</td>
+              <td class="num">$95</td>
+              <td>Evaluate Apps Script</td>
+              <td>List critical triggers &amp; maintenance owner</td>
+            </tr>
+            <tr>
+              <td>Core email / Workspace</td>
+              <td class="num">$36</td>
+              <td>Keep</td>
+              <td>Foundation for owned internal workflows</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Limitations &amp; Modeling Assumptions</h2>
+      <ul>
+        <li><strong>A CSV proves charges, not usage:</strong> Bank exports reveal recurring billing and possible category overlap, but cannot prove whether a seat is unused—confirm against admin/activity logs before canceling.</li>
+        <li><strong>Total cost of ownership:</strong> Replacing SaaS with owned scripts or static apps lowers license fees, but migration time, internal maintenance, and base Workspace licenses still exist. Treat modeled savings as planning estimates, not guaranteed <code>$0</code> total cost.</li>
+        <li><strong>Local privacy:</strong> CSV files stay inside browser memory; zero bank data is uploaded to a server.</li>
+      </ul>
+    </section>
+
+    <section class="cta-box">
+      <h2>Need an independent stack audit and replacement plan?</h2>
+      <p>I help teams separate mission-critical software from duplicate subscriptions and scope low-maintenance internal replacements where they actually pay back.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Schedule a Scoping Call</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=SaaS%20Stack%20Audit%20%26%20Replacement%20Scoping">Email Harold</a>
+      </div>
+    </section>
+
+    <h2>Related Governance Guides</h2>
+    <div class="pill-list">
+      <a class="pill" href="/tools/emerald-kanban/">EmeraldFlow Kanban &rarr;</a>
+      <a class="pill" href="/tools/execsync/">ExecSync Decision Ledger &rarr;</a>
+      <a class="pill" href="/tools/helpdesk-ai-auditor/">Helpdesk AI Auditor &rarr;</a>
+    </div>
+
+    <footer class="footer">
+      <span><a href="/">Harold Castro</a> &middot; <a href="/tools/">Tools &amp; Guides</a></span>
+      <span><a href="https://github.com/haroldjpcastro/stack-audit" target="_blank" rel="noopener noreferrer">Source Repository</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('app_theme', next); } catch (_) {}
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#F3F7F5' : '#060A08');
+      });
+    })();
+  </script>
+</body>
+</html>

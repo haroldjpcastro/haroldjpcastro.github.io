@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+    })();
+  </script>
+  <title>Operational Tools &amp; Implementation Guides | Harold Castro</title>
+  <meta name="description" content="Guides, synthetic examples, workflows, and limitations for nine browser-based commerce, 3PL, customer support QA, and operations governance tools built by Harold Castro.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/tools/">
+  <meta property="og:title" content="Operational Tools &amp; Implementation Guides | Harold Castro">
+  <meta property="og:description" content="Browse guides and synthetic worked examples for nine client-side web tools covering Commerce &amp; 3PL, CX &amp; Support Ops, and Governance &amp; Ops.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Operational Tools &amp; Implementation Guides | Harold Castro">
+  <meta name="twitter:description" content="Browse guides and synthetic worked examples for nine client-side web tools built by Harold Castro.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://haroldjpcastro.github.io/tools/#page",
+        "name": "Operational Tools & Implementation Guides",
+        "url": "https://haroldjpcastro.github.io/tools/",
+        "description": "Guides, synthetic examples, workflows, and limitations for nine browser-based operational tools built by Harold Castro.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://haroldjpcastro.github.io/#harold-castro",
+          "name": "Harold Castro",
+          "url": "https://haroldjpcastro.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://haroldjpcastro.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools & Guides", "item": "https://haroldjpcastro.github.io/tools/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">HC</span>
+        <span>Harold Castro</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#systems">Portfolio</a>
+        <a href="/tools/" class="active">Tools &amp; Guides</a>
+        <a href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Book Intro</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-wide">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <span aria-current="page">Tools &amp; Guides</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">9 Client-Side Web Apps &middot; Zero Login</div>
+      <h1>Operational Tools &amp; Implementation Guides</h1>
+      <p class="lead">
+        Plain-language documentation, reproducible synthetic examples, input/output contracts, and honest limitations for every live web application in the portfolio. Each tool runs in the browser with no required backend database.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/#systems">View Portfolio Showcase</a>
+        <a class="btn btn-ghost" href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Ask About a Custom Build</a>
+      </div>
+    </section>
+
+    <h2>Commerce &amp; 3PL Operations</h2>
+    <p>Contribution margin, warehouse billing reconciliation, container landed-cost allocation, and chargeback evidence preparation.</p>
+    <div class="grid-2">
+      <article class="tool-card">
+        <div>
+          <div class="tool-meta">Shopify Margin Audit</div>
+          <h3>TrueMargin</h3>
+          <p>Audit Shopify order CSV exports with multi-line deduplication, dated SKU costs, refund splits, fees, and external ad spend.</p>
+        </div>
+        <div class="tool-links">
+          <a href="/tools/truemargin/">Read Guide &rarr;</a>
+          <a href="https://haroldjpcastro.github.io/truemargin-shopify-audit/" target="_blank" rel="noopener noreferrer">Launch Live App &#8599;</a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <div class="tool-meta">Fulfillment Reconciliation</div>
+          <h3>3PL Invoice Auditor</h3>
+          <p>Compare warehouse invoice CSVs against contracted rate cards to flag storage, pick-fee, dimensional-weight, and surcharge variances.</p>
+        </div>
+        <div class="tool-links">
+          <a href="/tools/3pl-invoice-auditor/">Read Guide &rarr;</a>
+          <a href="https://haroldjpcastro.github.io/3pl-invoice-auditor/" target="_blank" rel="noopener noreferrer">Launch Live App &#8599;</a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <div class="tool-meta">Import Unit Economics</div>
+          <h3>LandedMargin</h3>
+          <p>Split freight, insurance, duties, and entry fees across multiple SKUs by volume (CBM), weight, or FOB value share.</p>
+        </div>
+        <div class="tool-links">
+          <a href="/tools/landed-margin/">Read Guide &rarr;</a>
+          <a href="https://haroldjpcastro.github.io/landed-margin/" target="_blank" rel="noopener noreferrer">Launch Live App &#8599;</a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <div class="tool-meta">Dispute Preparation</div>
+          <h3>DisputeShield</h3>
+          <p>Organize order evidence, review potential Visa CE 3.0 prior-order matches, and export a draft chargeback packet for processor submission.</p>
+        </div>
+        <div class="tool-links">
+          <a href="/tools/dispute-shield/">Read Guide &rarr;</a>
+          <a href="https://haroldjpcastro.github.io/dispute-shield/" target="_blank" rel="noopener noreferrer">Launch Live App &#8599;</a>
+        </div>
+      </article>
+    </div>
+
+    <h2>CX &amp; Support Operations</h2>
+    <p>Quality assurance rubrics, reviewer calibration, and independent helpdesk AI billing analysis.</p>
+    <div class="grid-2">
+      <article class="tool-card">
+        <div>
+          <div class="tool-meta">Support Quality Assurance</div>
+          <h3>CSR QA Studio</h3>
+          <p>Score support calls and tickets with weighted rubrics, root-cause splits (Agent Skill vs. System/KB), calibration, and coaching exports.</p>
+        </div>
+        <div class="tool-links">
+          <a href="/tools/csr-qa-studio/">Read Guide &rarr;</a>
+          <a href="https://haroldjpcastro.github.io/csr-qa-studio/" target="_blank" rel="noopener noreferrer">Launch Live App &#8599;</a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <div class="tool-meta">Helpdesk Economics</div>
+          <h3>Helpdesk AI Auditor</h3>
+          <p>Inspect helpdesk exports for seat costs, AI resolution fees, and 72-hour ticket reopens before comparing vendor AI with custom workflows.</p>
+        </div>
+        <div class="tool-links">
+          <a href="/tools/helpdesk-ai-auditor/">Read Guide &rarr;</a>
+          <a href="https://haroldjpcastro.github.io/helpdesk-ai-auditor/" target="_blank" rel="noopener noreferrer">Launch Live App &#8599;</a>
+        </div>
+      </article>
+    </div>
+
+    <h2>Governance &amp; Lean Operations</h2>
+    <p>Focused execution boards, decision ledgers, and SaaS subscription rationalization for lean teams.</p>
+    <div class="grid-3">
+      <article class="tool-card">
+        <div>
+          <div class="tool-meta">Local-First Kanban</div>
+          <h3>EmeraldFlow Kanban</h3>
+          <p>Multi-project Kanban board with named swimlane rows, local storage, optional Google Drive sync, and email status summaries.</p>
+        </div>
+        <div class="tool-links">
+          <a href="/tools/emerald-kanban/">Read Guide &rarr;</a>
+          <a href="https://haroldjpcastro.github.io/emerald-kanban/" target="_blank" rel="noopener noreferrer">Launch Live App &#8599;</a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <div class="tool-meta">Decision Ledger</div>
+          <h3>ExecSync</h3>
+          <p>Lightweight executive decision log and meeting action tracker that opens ready-to-review Gmail, Outlook, or native email drafts.</p>
+        </div>
+        <div class="tool-links">
+          <a href="/tools/execsync/">Read Guide &rarr;</a>
+          <a href="https://haroldjpcastro.github.io/ExecSync/" target="_blank" rel="noopener noreferrer">Launch Live App &#8599;</a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <div class="tool-meta">SaaS Audit</div>
+          <h3>StackAudit</h3>
+          <p>Review recurring subscription spend from bank CSVs, spot category overlaps, and draft a 30-day keep, cut, or replace roadmap.</p>
+        </div>
+        <div class="tool-links">
+          <a href="/tools/stack-audit/">Read Guide &rarr;</a>
+          <a href="https://haroldjpcastro.github.io/stack-audit/" target="_blank" rel="noopener noreferrer">Launch Live App &#8599;</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="cta-box">
+      <h2>Need a branded or custom version for your team?</h2>
+      <p>Every tool above can be adapted around your company's rubrics, rate cards, SOPs, or Google Workspace environment.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Schedule a Scoping Call</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=Custom%20Operations%20Tool%20Inquiry">Email Harold</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Built by <a href="/">Harold Castro</a> &middot; Strategic Operations Leader &amp; AI Systems Architect</span>
+      <span><a href="/">Portfolio Home</a> &middot; <a href="/sitemap.xml">Sitemap</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('app_theme', next); } catch (_) {}
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#F3F7F5' : '#060A08');
+      });
+    })();
+  </script>
+</body>
+</html>

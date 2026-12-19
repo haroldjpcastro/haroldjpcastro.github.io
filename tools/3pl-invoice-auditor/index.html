@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+    })();
+  </script>
+  <title>3PL Invoice Auditor Guide | Warehouse Invoice vs. Rate Card Check</title>
+  <meta name="description" content="How to compare 3PL warehouse invoice CSVs against your contracted rate card to flag storage, extra-unit pick, dimensional-weight, and surcharge discrepancies.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/tools/3pl-invoice-auditor/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/tools/3pl-invoice-auditor/">
+  <meta property="og:title" content="3PL Invoice Auditor Guide | Warehouse Invoice vs. Rate Card Check">
+  <meta property="og:description" content="Synthetic rate-card reconciliation example covering storage, pick fees, DIM weight, and carrier surcharges.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3PL Invoice Auditor Guide | Warehouse Invoice vs. Rate Card Check">
+  <meta name="twitter:description" content="Compare warehouse invoice CSVs with contracted rates in your browser and export a QBR variance brief.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://haroldjpcastro.github.io/tools/3pl-invoice-auditor/#webpage",
+        "url": "https://haroldjpcastro.github.io/tools/3pl-invoice-auditor/",
+        "name": "3PL Invoice Auditor Guide | Warehouse Invoice vs. Rate Card Check",
+        "description": "Compare warehouse invoice CSVs with your contracted rates and flag storage, pick-fee, dimensional-weight, and carrier surcharge discrepancies.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://haroldjpcastro.github.io/3pl-invoice-auditor/#app",
+        "name": "3PL Invoice Auditor",
+        "url": "https://haroldjpcastro.github.io/3pl-invoice-auditor/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Compare warehouse invoice CSVs with your contracted rates and flag storage, pick-fee, dimensional-weight, and carrier surcharge discrepancies.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://haroldjpcastro.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://haroldjpcastro.github.io/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "3PL Invoice Auditor", "item": "https://haroldjpcastro.github.io/tools/3pl-invoice-auditor/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">HC</span><span>Harold Castro</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#systems">Portfolio</a>
+        <a href="/tools/" class="active">Tools &amp; Guides</a>
+        <a href="https://haroldjpcastro.github.io/3pl-invoice-auditor/" target="_blank" rel="noopener noreferrer">Launch App &#8599;</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/tools/">Tools</a><span>/</span>
+      <span aria-current="page">3PL Invoice Auditor</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">Commerce &amp; 3PL &middot; Contract Reconciliation</div>
+      <h1>3PL Invoice Auditor: Warehouse Invoice vs. Rate Card Tool</h1>
+      <p class="lead">
+        Upload or paste line-item 3PL billing CSVs, edit your contracted rate card inside the browser, and isolate variances across storage, pick-and-pack fees, dimensional weight (DIM), and carrier surcharges—without uploading confidential MSAs or order records.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://haroldjpcastro.github.io/3pl-invoice-auditor/" target="_blank" rel="noopener noreferrer">Launch 3PL Invoice Auditor &#8599;</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=3PL%20Rate-Card%20Reconciliation%20Inquiry">Ask About a QBR Audit</a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Who It&rsquo;s For</h2>
+      <p>DTC and omnichannel operations leaders, supply-chain directors, and finance teams auditing monthly 3PL invoices against contracted fulfillment schedules before approving payment or entering a Quarterly Business Review (QBR).</p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-label">1. Inputs</div>
+          <p>Transactional billing CSV (column-alias mapping supported) plus your editable MSA rate card and optional SKU/box dimension sheet.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">2. Steps</div>
+          <p>Deterministic line-by-line check comparing billed units and weights against contracted tiers, storage rates, and surcharge thresholds.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">3. Output</div>
+          <p>Discrepancy ledger, exportable variance CSV, and a structured QBR brief ready to share with your warehouse account manager.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Synthetic Variance Reconciliation Example</h2>
+      <p>All numbers below are <strong>synthetic demo values</strong> showing how variances are surfaced—they are not actual client recovery amounts.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fee Category</th>
+              <th class="num">Contracted</th>
+              <th class="num">Billed</th>
+              <th class="num">Variance</th>
+              <th>What to Verify</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pallet Storage (42 pallets)</td>
+              <td class="num">$1,050.00</td>
+              <td class="num">$1,260.00</td>
+              <td class="num">+$210.00</td>
+              <td>Confirm billed pallet-month count vs. peak snapshot</td>
+            </tr>
+            <tr>
+              <td>Extra-Unit Pick (1,800 units)</td>
+              <td class="num">$810.00</td>
+              <td class="num">$1,080.00</td>
+              <td class="num">+$270.00</td>
+              <td>Check $0.45 vs. $0.60 tier break in active addendum</td>
+            </tr>
+            <tr>
+              <td>Parcel DIM / Residential Surcharge</td>
+              <td class="num">$640.00</td>
+              <td class="num">$795.00</td>
+              <td class="num">+$155.00</td>
+              <td>Verify outbound box dimensions and contract DIM divisor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-warn">
+        <p><strong>Contract-specific divisors &amp; vendor formats:</strong> Carrier DIM divisors (e.g., 139 vs. 166 vs. negotiated values) vary by agreement. Confirm your MSA terms before disputing any surcharge. Always test your specific WMS CSV export layout using column aliases; this tool is independent and unaffiliated with any 3PL vendor.</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Limitations &amp; Privacy</h2>
+      <ul>
+        <li><strong>CSV/paste inputs only:</strong> Scanned PDF invoice summaries are intentionally not OCR-parsed to avoid silent numeric misreads; export the raw line-item CSV from your 3PL billing portal.</li>
+        <li><strong>Missing carton dimensions:</strong> When outbound box dimensions are absent from the billing export, DIM weight variance is flagged as unverifiable rather than guessed.</li>
+        <li><strong>Browser-local execution:</strong> All invoice lines and rate-card figures stay in browser memory.</li>
+      </ul>
+    </section>
+
+    <section class="cta-box">
+      <h2>Need a custom rate-card reconciliation or QBR audit?</h2>
+      <p>I build tailored multi-node 3PL invoice checkers, custom WMS parsers, and quarterly variance decks aligned directly to your signed MSAs.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Schedule a 3PL Audit Call</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=3PL%20Rate-Card%20Reconciliation%20Inquiry">Email Harold</a>
+      </div>
+    </section>
+
+    <h2>Related Commerce &amp; 3PL Guides</h2>
+    <div class="pill-list">
+      <a class="pill" href="/tools/landed-margin/">LandedMargin Duty Splitter &rarr;</a>
+      <a class="pill" href="/tools/truemargin/">TrueMargin Shopify Audit &rarr;</a>
+      <a class="pill" href="/tools/">All 9 Tools &rarr;</a>
+    </div>
+
+    <footer class="footer">
+      <span><a href="/">Harold Castro</a> &middot; <a href="/tools/">Tools &amp; Guides</a></span>
+      <span><a href="/#systems">Portfolio Showcase</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('app_theme', next); } catch (_) {}
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#F3F7F5' : '#060A08');
+      });
+    })();
+  </script>
+</body>
+</html>

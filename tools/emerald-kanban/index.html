@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+    })();
+  </script>
+  <title>EmeraldFlow Kanban Guide | Local-First Board &amp; Google Drive Sync</title>
+  <meta name="description" content="How to use EmeraldFlow Kanban for multi-project swimlanes, browser-local storage, optional Google Drive sync, and email status summaries—plus when a simple board fits instead of Asana.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/tools/emerald-kanban/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/tools/emerald-kanban/">
+  <meta property="og:title" content="EmeraldFlow Kanban Guide | Local-First Board &amp; Google Drive Sync">
+  <meta property="og:description" content="Synthetic three-project workflow, local storage vs. Drive sync boundaries, and when a simple Kanban board fits instead of Asana.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EmeraldFlow Kanban Guide | Local-First Board &amp; Google Drive Sync">
+  <meta name="twitter:description" content="Multi-project swimlanes, browser-local storage, optional Google Drive sync, and white-label internal board notes.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://haroldjpcastro.github.io/tools/emerald-kanban/#webpage",
+        "url": "https://haroldjpcastro.github.io/tools/emerald-kanban/",
+        "name": "EmeraldFlow Kanban Guide | Local-First Board & Google Drive Sync",
+        "description": "How to use EmeraldFlow Kanban for multi-project swimlanes, browser-local storage, optional Google Drive sync, and email status summaries.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://haroldjpcastro.github.io/emerald-kanban/#app",
+        "name": "EmeraldFlow Kanban",
+        "url": "https://haroldjpcastro.github.io/emerald-kanban/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Organize projects on a browser-based Kanban board with swimlanes, local storage, optional Google Drive sync, and email status summaries.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://haroldjpcastro.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://haroldjpcastro.github.io/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "EmeraldFlow Kanban", "item": "https://haroldjpcastro.github.io/tools/emerald-kanban/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">HC</span><span>Harold Castro</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#systems">Portfolio</a>
+        <a href="/tools/" class="active">Tools &amp; Guides</a>
+        <a href="https://haroldjpcastro.github.io/emerald-kanban/" target="_blank" rel="noopener noreferrer">Launch App &#8599;</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/tools/">Tools</a><span>/</span>
+      <span aria-current="page">EmeraldFlow Kanban</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">Governance &amp; Ops &middot; Local-First Kanban</div>
+      <h1>EmeraldFlow Kanban: Simple Kanban Board with Google Drive Sync</h1>
+      <p class="lead">
+        A browser-based, multi-project Kanban workspace with named swimlane rows, four workflow columns (<code>To Do</code>, <code>In Progress</code>, <code>Review</code>, <code>Done</code>), local persistence, optional Google Drive sync, and ready-to-review email status summaries.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://haroldjpcastro.github.io/emerald-kanban/" target="_blank" rel="noopener noreferrer">Launch EmeraldFlow Kanban &#8599;</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=White-Label%20EmeraldFlow%20Kanban%20Inquiry">Ask About a Branded Board</a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Who It&rsquo;s For</h2>
+      <p>Small operations teams, fractional Chiefs of Staff, agencies, and founders who want a focused, local-first Kanban board without provisioning per-seat project management software or exposing task data to a third-party SaaS database.</p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-label">1. Inputs</div>
+          <p>Project tabs, named swimlane rows (e.g., <code>Week 1</code>, <code>Vendor Onboarding</code>), task cards, and Owner/Collaborator emails.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">2. Steps</div>
+          <p>Move cards across four columns, keep tabs within the 24-row workspace budget, and optionally sync state to Google Drive.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">3. Output</div>
+          <p>Persistent browser board state, optional Drive backup file, and a pre-addressed Gmail, Outlook, or native email draft summary.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Synthetic Three-Project Example</h2>
+      <p>The example below uses fictional project data to illustrate how the dynamic 24-row workspace budget keeps active initiatives compact and readable.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Project Tab</th>
+              <th>Swimlane Rows Used</th>
+              <th>Sample Roles</th>
+              <th>Status Distribution (To Do / In Prog / Review / Done)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Q1 Warehouse Move</strong></td>
+              <td class="num">3 rows</td>
+              <td>Owner: Ops Lead &middot; Collab: 3PL Coord</td>
+              <td class="mono">2 / 3 / 1 / 4</td>
+            </tr>
+            <tr>
+              <td><strong>Packaging Refresh</strong></td>
+              <td class="num">2 rows</td>
+              <td>Owner: Brand Lead &middot; Collab: Supplier PM</td>
+              <td class="mono">3 / 1 / 2 / 2</td>
+            </tr>
+            <tr>
+              <td><strong>CX Macro Cleanup</strong></td>
+              <td class="num">2 rows</td>
+              <td>Owner: Support Lead &middot; Collab: QA Analyst</td>
+              <td class="mono">1 / 2 / 0 / 5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Budget used:</strong> 7 of 24 available rows across 3 project tabs. As teams add rows, the dynamic budget scales the maximum project count (from 8 tabs down to 1) so the board stays uncluttered.</p>
+    </section>
+
+    <section class="section-card">
+      <h2>When a Simple Kanban Board Is Enough Instead of Asana</h2>
+      <p>Full work-management platforms such as Asana combine board view with lists, calendars, timelines, dependencies, portfolios, and custom saved views across teams (see <a href="https://help.asana.com/s/article/filter-and-save-views" target="_blank" rel="noopener noreferrer">Asana&rsquo;s help documentation on views and filtering</a>).</p>
+      <ul>
+        <li><strong>EmeraldFlow Kanban fits well</strong> when your team mainly needs card status tracking, named horizontal swimlanes, lightweight stakeholder email recaps, and optional Google Drive storage with minimal setup.</li>
+        <li><strong>A platform like Asana fits better</strong> when you need real-time multi-user collaboration, task dependencies, timeline/Gantt scheduling, cross-portfolio reporting, automated rules, or enterprise SSO permissions.</li>
+      </ul>
+      <p>EmeraldFlow does not include native Asana import, live multiplayer cursors, or dependency scheduling—it intentionally stays narrow and fast.</p>
+    </section>
+
+    <section class="section-card">
+      <h2>Storage, Roles &amp; Limitations</h2>
+      <ul>
+        <li><strong>Local storage by default:</strong> Tasks and tabs are stored in your browser&rsquo;s <code>localStorage</code> with zero hardcoded API keys or external database. Clearing browser data removes local-only state unless exported or synced.</li>
+        <li><strong>Optional Google Drive sync:</strong> Static hosting supports user-provided OAuth 2.0 Client IDs for Drive backup; the companion Apps Script setup uses native <code>DriveApp</code>.</li>
+        <li><strong>App roles vs. access control:</strong> Owner and Collaborator roles control which actions and tabs appear inside the UI (for example, hiding row deletion from Collaborators). They are workflow guardrails, not server-enforced enterprise permissions.</li>
+        <li><strong>Offline behavior:</strong> Once loaded, core board interactions work locally in the browser, though fonts and optional Google Drive sync require network connectivity.</li>
+      </ul>
+    </section>
+
+    <section class="cta-box">
+      <h2>Ask about a branded Kanban board for your team</h2>
+      <p>If you want a white-label internal board tailored to your company&rsquo;s columns, roles, Workspace OAuth setup, and hosting environment, let&rsquo;s scope it directly. Commercial terms, hosting, and license options are reviewed per deployment.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Schedule a Scoping Call</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=White-Label%20EmeraldFlow%20Kanban%20Inquiry">Email About White-Labeling</a>
+      </div>
+    </section>
+
+    <h2>Related Operational Guides</h2>
+    <div class="pill-list">
+      <a class="pill" href="/tools/execsync/">ExecSync Decision Ledger &rarr;</a>
+      <a class="pill" href="/tools/stack-audit/">StackAudit SaaS Auditor &rarr;</a>
+      <a class="pill" href="/tools/">All 9 Tools &rarr;</a>
+    </div>
+
+    <footer class="footer">
+      <span><a href="/">Harold Castro</a> &middot; <a href="/tools/">Tools &amp; Guides</a></span>
+      <span><a href="https://github.com/haroldjpcastro/emerald-kanban" target="_blank" rel="noopener noreferrer">Source Repository</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('app_theme', next); } catch (_) {}
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#F3F7F5' : '#060A08');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+    })();
+  </script>
+  <title>LandedMargin Guide | Multi-SKU Landed Cost &amp; Freight Allocator</title>
+  <meta name="description" content="How to allocate freight, insurance, duties, and entry fees across multiple SKUs by volume (CBM), weight, or FOB value share—and why unit averaging distorts margins.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/tools/landed-margin/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/tools/landed-margin/">
+  <meta property="og:title" content="LandedMargin Guide | Multi-SKU Landed Cost &amp; Freight Allocator">
+  <meta property="og:description" content="Reconciled three-SKU container sample comparing CBM volume allocation against naive per-unit averaging.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LandedMargin Guide | Multi-SKU Landed Cost &amp; Freight Allocator">
+  <meta name="twitter:description" content="Split ocean/air freight, insurance, duties, and entry fees across SKUs in your browser.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://haroldjpcastro.github.io/tools/landed-margin/#webpage",
+        "url": "https://haroldjpcastro.github.io/tools/landed-margin/",
+        "name": "LandedMargin Guide | Multi-SKU Landed Cost & Freight Allocator",
+        "description": "Split freight, insurance, duties, and entry fees across SKUs by volume, weight, or value to compare landed unit costs.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://haroldjpcastro.github.io/landed-margin/#app",
+        "name": "LandedMargin",
+        "url": "https://haroldjpcastro.github.io/landed-margin/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Split freight, insurance, duties, and entry fees across SKUs by volume, weight, or value to compare landed unit costs.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://haroldjpcastro.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://haroldjpcastro.github.io/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "LandedMargin", "item": "https://haroldjpcastro.github.io/tools/landed-margin/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">HC</span><span>Harold Castro</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#systems">Portfolio</a>
+        <a href="/tools/" class="active">Tools &amp; Guides</a>
+        <a href="https://haroldjpcastro.github.io/landed-margin/" target="_blank" rel="noopener noreferrer">Launch App &#8599;</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/tools/">Tools</a><span>/</span>
+      <span aria-current="page">LandedMargin</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">Commerce &amp; 3PL &middot; Landed Cost Allocator</div>
+      <h1>LandedMargin: Multi-SKU Landed Cost &amp; Freight Allocation Calculator</h1>
+      <p class="lead">
+        Stop dividing mixed-container freight evenly across total units. Allocate ocean or air freight, drayage, insurance, duties, and entry fees across SKUs by volume (CBM), weight (kg), or FOB value share in your browser.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://haroldjpcastro.github.io/landed-margin/" target="_blank" rel="noopener noreferrer">Launch LandedMargin &#8599;</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=Custom%20Landed%20Cost%20Workflow%20Inquiry">Ask About a Custom Workflow</a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Who It&rsquo;s For</h2>
+      <p>DTC importers, Amazon/Shopify brands, and operations leads bringing mixed-SKU containers (FCL/LCL) or consolidated air shipments into the US, UK, or EU who need an accurate <strong>landed cost per SKU calculator</strong>.</p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-label">1. Inputs</div>
+          <p>SKU manifest CSV (or inline table): units, FOB cost, dimensions/CBM, weight, plus freight, insurance, and duty inputs.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">2. Steps</div>
+          <p>Multi-pass allocation assigns freight by CBM or weight and insurance/entry fees by value share, comparing against unit averaging.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">3. Output</div>
+          <p>Reconciled per-SKU landed unit cost table, variance waterfall charts, and exportable CSV/PDF planning summaries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Synthetic Three-SKU Container Allocation Example</h2>
+      <p>Total synthetic freight bill to allocate: <strong>$12,000</strong> across <strong>3,000 units</strong> and <strong>60.0 CBM</strong>. Notice how naive per-unit averaging ($4.00/unit) hides the freight load of bulky SKU C while overcharging compact SKU A.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th class="num">Units</th>
+              <th class="num">Total CBM</th>
+              <th class="num">Unit Avg Freight</th>
+              <th class="num">CBM Freight / Unit</th>
+              <th class="num">CBM Total Allocated</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SKU A (Compact Serum)</strong></td>
+              <td class="num">1,000</td>
+              <td class="num">6.0 CBM (10%)</td>
+              <td class="num">$4.00</td>
+              <td class="num">$1.20</td>
+              <td class="num">$1,200</td>
+            </tr>
+            <tr>
+              <td><strong>SKU B (Standard Jar)</strong></td>
+              <td class="num">1,000</td>
+              <td class="num">18.0 CBM (30%)</td>
+              <td class="num">$4.00</td>
+              <td class="num">$3.60</td>
+              <td class="num">$3,600</td>
+            </tr>
+            <tr>
+              <td><strong>SKU C (Bulky Gift Box)</strong></td>
+              <td class="num">1,000</td>
+              <td class="num">36.0 CBM (60%)</td>
+              <td class="num">$4.00</td>
+              <td class="num">$7.20</td>
+              <td class="num">$7,200</td>
+            </tr>
+            <tr>
+              <td><strong>Total Reconciled</strong></td>
+              <td class="num"><strong>3,000</strong></td>
+              <td class="num"><strong>60.0 CBM (100%)</strong></td>
+              <td class="num"><strong>$12,000</strong></td>
+              <td class="num">&mdash;</td>
+              <td class="num"><strong>$12,000</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-warn">
+        <p><strong>Customs &amp; fee verification notice:</strong> US CBP Merchandise Processing Fee (MPF) thresholds and Harbor Maintenance Fee (HMF) defaults inside the tool are <strong>illustrative planning values</strong> and must be verified against the current fiscal year on <a href="https://www.help.cbp.gov/s/article/Article-1128?language=en_US" target="_blank" rel="noopener noreferrer">CBP&rsquo;s official fee page</a> or with a licensed customs broker. Jurisdiction toggles (FOB vs. CIF) and regulatory alerts are planning estimates, not customs clearance or legal compliance advice.</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Limitations &amp; Privacy</h2>
+      <ul>
+        <li><strong>Planning estimates only:</strong> HS code duties, entry fees, and Foreign Importer of Record reminders depend on current statutory schedules and broker interpretation.</li>
+        <li><strong>Browser-local processing:</strong> Commercial invoices, FOB costs, and SKU manifests remain inside your browser memory.</li>
+      </ul>
+    </section>
+
+    <section class="cta-box">
+      <h2>Need a custom landed-cost allocation workflow?</h2>
+      <p>I build tailored multi-pass freight/duty calculators and SKU margin spreadsheets mapped to your forwarder invoices and ERP exports.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Schedule a Scoping Call</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=Custom%20Landed%20Cost%20Workflow%20Inquiry">Email Harold</a>
+      </div>
+    </section>
+
+    <h2>Related Commerce &amp; 3PL Guides</h2>
+    <div class="pill-list">
+      <a class="pill" href="/tools/3pl-invoice-auditor/">3PL Invoice Auditor &rarr;</a>
+      <a class="pill" href="/tools/truemargin/">TrueMargin Shopify Audit &rarr;</a>
+      <a class="pill" href="/tools/">All 9 Tools &rarr;</a>
+    </div>
+
+    <footer class="footer">
+      <span><a href="/">Harold Castro</a> &middot; <a href="/tools/">Tools &amp; Guides</a></span>
+      <span><a href="https://github.com/haroldjpcastro/landed-margin" target="_blank" rel="noopener noreferrer">Source Repository</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('app_theme', next); } catch (_) {}
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#F3F7F5' : '#060A08');
+      });
+    })();
+  </script>
+</body>
+</html>

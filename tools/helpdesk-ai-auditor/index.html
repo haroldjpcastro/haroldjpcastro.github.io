@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+    })();
+  </script>
+  <title>Helpdesk AI Auditor Guide | Cost per Resolution &amp; Reopen Audit</title>
+  <meta name="description" content="How to audit helpdesk exports for seat costs, AI resolution fees, and 72-hour ticket reopens before comparing vendor AI pricing with a custom workflow.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/tools/helpdesk-ai-auditor/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/tools/helpdesk-ai-auditor/">
+  <meta property="og:title" content="Helpdesk AI Auditor Guide | Cost per Resolution &amp; Reopen Audit">
+  <meta property="og:description" content="Synthetic invoice and ticket export sample showing exact cost-per-resolution and 72-hour reopen calculations.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Helpdesk AI Auditor Guide | Cost per Resolution &amp; Reopen Audit">
+  <meta name="twitter:description" content="Audit helpdesk AI resolution fees and 72-hour reopen rates locally in your browser.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://haroldjpcastro.github.io/tools/helpdesk-ai-auditor/#webpage",
+        "url": "https://haroldjpcastro.github.io/tools/helpdesk-ai-auditor/",
+        "name": "Helpdesk AI Auditor Guide | Cost per Resolution & Reopen Audit",
+        "description": "Use helpdesk exports to examine seat costs, AI resolution fees, and 72-hour reopens before comparing vendor AI with a custom workflow.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://haroldjpcastro.github.io/helpdesk-ai-auditor/#app",
+        "name": "Helpdesk AI Auditor",
+        "url": "https://haroldjpcastro.github.io/helpdesk-ai-auditor/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Use helpdesk exports to examine seat costs, AI resolution fees, and 72-hour reopens before comparing vendor AI with a custom workflow.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://haroldjpcastro.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://haroldjpcastro.github.io/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Helpdesk AI Auditor", "item": "https://haroldjpcastro.github.io/tools/helpdesk-ai-auditor/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">HC</span><span>Harold Castro</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#systems">Portfolio</a>
+        <a href="/tools/" class="active">Tools &amp; Guides</a>
+        <a href="https://haroldjpcastro.github.io/helpdesk-ai-auditor/" target="_blank" rel="noopener noreferrer">Launch App &#8599;</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/tools/">Tools</a><span>/</span>
+      <span aria-current="page">Helpdesk AI Auditor</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">CX &amp; Support Ops &middot; Helpdesk AI Billing Audit</div>
+      <h1>Helpdesk AI Auditor: Cost per Resolution &amp; Reopen Rate Analysis</h1>
+      <p class="lead">
+        Inspect helpdesk CSV exports and monthly invoice charges together. Quantify effective <strong>helpdesk AI cost per resolution</strong>, flag <strong>72-hour ticket reopens</strong>, and compare bundled vendor AI fees against a custom workflow blueprint.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://haroldjpcastro.github.io/helpdesk-ai-auditor/" target="_blank" rel="noopener noreferrer">Launch Helpdesk AI Auditor &#8599;</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=Independent%20Helpdesk%20AI%20Cost%20Audit">Request an Independent Audit</a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Who It&rsquo;s For</h2>
+      <p>Heads of CX, DTC founders, and Ops Directors reviewing renewal quotes where seat subscriptions and per-resolution AI fees stack on top of each other.</p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-label">1. Inputs</div>
+          <p>Ticket CSV export (ticket ID, created/resolved timestamps, channel, AI/human tag) plus invoice seat and resolution fee inputs.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">2. Steps</div>
+          <p>Deduplicate repeat ticket rows, classify tickets reopened within 72 hours, and compute true cost per durable resolution.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">3. Output</div>
+          <p>Side-by-side cost comparison table and a structured BYO-LLM / custom workflow architecture blueprint for review.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Synthetic Export &amp; Formula Example</h2>
+      <p>All figures below are synthetic to show the exact numerator and denominator logic.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Formula</th>
+              <th class="num">Synthetic Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Billed AI Resolutions</td>
+              <td>Unique tickets tagged AI-resolved</td>
+              <td class="num">1,200</td>
+            </tr>
+            <tr>
+              <td>72-Hour Reopens</td>
+              <td>AI-resolved tickets reopened &le; 72h by same customer/thread</td>
+              <td class="num">180 (15.0%)</td>
+            </tr>
+            <tr>
+              <td>Durable AI Resolutions</td>
+              <td><code>1,200 &minus; 180</code></td>
+              <td class="num">1,020</td>
+            </tr>
+            <tr>
+              <td>Effective AI Cost per Durable Resolution</td>
+              <td><code>Total AI + allocated seat spend / durable resolutions</code></td>
+              <td class="num">Model-dependent</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><strong>Export checklist:</strong> Confirm your CSV includes consistent ticket IDs, ISO/parseable timestamps, status/resolution tags, and timezone alignment before interpreting 72-hour reopen counts.</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Limitations &amp; Scope</h2>
+      <ul>
+        <li><strong>Analytical estimate, not a formal billing dispute:</strong> Modeled variance helps frame vendor conversations and architecture choices—reconcile contract definitions directly against your signed invoice.</li>
+        <li><strong>Blueprint, not live integration:</strong> Comparing a custom workflow outlines design options rather than installing software into your helpdesk.</li>
+        <li><strong>Local processing &amp; scrub limits:</strong> Exports are parsed locally in browser memory. Any pattern-based redaction should be manually reviewed before sharing exported summaries.</li>
+      </ul>
+    </section>
+
+    <section class="cta-box">
+      <h2>Want an independent helpdesk cost &amp; architecture audit?</h2>
+      <p>I review your real ticket exports, SLA rules, and renewal quotes to evaluate whether staying with vendor AI or switching to a lean custom workflow makes financial sense.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Schedule an Audit Call</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=Independent%20Helpdesk%20AI%20Cost%20Audit">Email Harold</a>
+      </div>
+    </section>
+
+    <h2>Related CX &amp; Governance Guides</h2>
+    <div class="pill-list">
+      <a class="pill" href="/tools/csr-qa-studio/">CSR QA Studio &rarr;</a>
+      <a class="pill" href="/tools/stack-audit/">StackAudit SaaS Auditor &rarr;</a>
+      <a class="pill" href="/tools/">All 9 Tools &rarr;</a>
+    </div>
+
+    <footer class="footer">
+      <span><a href="/">Harold Castro</a> &middot; <a href="/tools/">Tools &amp; Guides</a></span>
+      <span><a href="https://github.com/haroldjpcastro/helpdesk-ai-auditor" target="_blank" rel="noopener noreferrer">Source Repository</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('app_theme', next); } catch (_) {}
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#F3F7F5' : '#060A08');
+      });
+    })();
+  </script>
+</body>
+</html>

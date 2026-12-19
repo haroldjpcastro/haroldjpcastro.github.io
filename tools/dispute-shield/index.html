@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+    })();
+  </script>
+  <title>DisputeShield Guide | Chargeback Evidence Packet &amp; Visa CE 3.0 Checklist</title>
+  <meta name="description" content="How to organize disputed order evidence, review potential Visa Compelling Evidence 3.0 (CE 3.0) prior-order matches, and export a draft chargeback packet for processor submission.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/tools/dispute-shield/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/tools/dispute-shield/">
+  <meta property="og:title" content="DisputeShield Guide | Chargeback Evidence Packet &amp; Visa CE 3.0 Checklist">
+  <meta property="og:description" content="Synthetic prior-order CE 3.0 checklist and draft PDF packet workflow citing official Visa and Stripe guidance.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DisputeShield Guide | Chargeback Evidence Packet &amp; Visa CE 3.0 Checklist">
+  <meta name="twitter:description" content="Prepare draft chargeback evidence packets in your browser before manual processor upload.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://haroldjpcastro.github.io/tools/dispute-shield/#webpage",
+        "url": "https://haroldjpcastro.github.io/tools/dispute-shield/",
+        "name": "DisputeShield Guide | Chargeback Evidence Packet & Visa CE 3.0 Checklist",
+        "description": "Organize order evidence, review potential Visa CE 3.0 matches, and export a draft chargeback packet for processor submission.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://haroldjpcastro.github.io/dispute-shield/#app",
+        "name": "DisputeShield",
+        "url": "https://haroldjpcastro.github.io/dispute-shield/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Organize order evidence, review potential Visa CE 3.0 matches, and export a draft chargeback packet for processor submission.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://haroldjpcastro.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://haroldjpcastro.github.io/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "DisputeShield", "item": "https://haroldjpcastro.github.io/tools/dispute-shield/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">HC</span><span>Harold Castro</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#systems">Portfolio</a>
+        <a href="/tools/" class="active">Tools &amp; Guides</a>
+        <a href="https://haroldjpcastro.github.io/dispute-shield/" target="_blank" rel="noopener noreferrer">Launch App &#8599;</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/tools/">Tools</a><span>/</span>
+      <span aria-current="page">DisputeShield</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">Commerce &amp; 3PL &middot; Evidence Preparation</div>
+      <h1>DisputeShield: Chargeback Evidence Packet Generator &amp; CE 3.0 Checklist</h1>
+      <p class="lead">
+        Structure order records, tracking proof, and prior undisputed transactions in one browser-local workspace. Export a clean draft PDF evidence packet for merchant review and manual submission through your payment processor portal.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://haroldjpcastro.github.io/dispute-shield/" target="_blank" rel="noopener noreferrer">Launch DisputeShield &#8599;</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=Chargeback%20Workflow%20Setup%20Inquiry">Ask About a Custom Workflow</a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Who It&rsquo;s For</h2>
+      <p>DTC founders, Heads of CX, and Operations Managers handling card disputes on Shopify or Stripe who need a repeatable <strong>Visa CE 3.0 evidence checklist</strong> without sending customer order records to a third-party SaaS platform.</p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-label">1. Inputs</div>
+          <p>Disputed order metadata, delivery/tracking notes, customer comms, and two prior undisputed transactions (if available).</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">2. Steps</div>
+          <p>Check data-element alignment against CE 3.0 criteria (120–365 day historical window, matching attributes) and verify completeness.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">3. Output</div>
+          <p>A formatted draft PDF evidence packet ready for your final accuracy check and manual upload in your processor dashboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Synthetic Visa CE 3.0 Prior-Order Checklist Example</h2>
+      <p>All identifiers below are fictional. Review official eligibility rules in <a href="https://corporate.visa.com/content/dam/VCOM/global/support-legal/documents/merchants-dispute-management-guidelines.pdf#page=85" target="_blank" rel="noopener noreferrer">Visa&rsquo;s Merchant Dispute Management Guidelines</a> and <a href="https://support.stripe.com/questions/how-does-stripe-support-visa-compelling-evidence-3-0?locale=en-GB" target="_blank" rel="noopener noreferrer">Stripe&rsquo;s CE 3.0 documentation</a>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Element</th>
+              <th>Disputed Order (#SYN-409)</th>
+              <th>Prior Order 1 (#SYN-182)</th>
+              <th>Prior Order 2 (#SYN-239)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Transaction Age</td>
+              <td>Current dispute</td>
+              <td>164 days prior</td>
+              <td>219 days prior</td>
+            </tr>
+            <tr>
+              <td>Prior Dispute Status</td>
+              <td>&mdash;</td>
+              <td>Undisputed</td>
+              <td>Undisputed</td>
+            </tr>
+            <tr>
+              <td>Core Element Match</td>
+              <td>Email + Shipping Addr</td>
+              <td>Matches (Shipping + IP)</td>
+              <td>Matches (Shipping + IP)</td>
+            </tr>
+            <tr>
+              <td>Merchant Action</td>
+              <td colspan="3">Verify in processor portal &rarr; export draft PDF &rarr; review &amp; submit manually before dashboard deadline</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Limitations &amp; Important Disclaimers</h2>
+      <ul>
+        <li><strong>Processor deadlines always win:</strong> Your payment processor&rsquo;s dashboard shows the authoritative response deadline. Never rely solely on a heuristic countdown.</li>
+        <li><strong>No guaranteed outcomes or endorsements:</strong> DisputeShield helps organize draft evidence; it does not guarantee dispute wins, imply card-network endorsement, or automatically submit packets to issuers.</li>
+        <li><strong>Browser-local privacy:</strong> Evidence stays in local browser memory during packet generation and is not uploaded to a backend server.</li>
+      </ul>
+    </section>
+
+    <section class="cta-box">
+      <h2>Need a tailored chargeback evidence workflow for your CX team?</h2>
+      <p>I can build internal SOP checklists, order-export templates, and QA guardrails matched to your processor and return policies.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Schedule a Scoping Call</a>
+        <a class="btn btn-ghost" href="mailto:haroldjpcastro@gmail.com?subject=Chargeback%20Workflow%20Setup%20Inquiry">Email Harold</a>
+      </div>
+    </section>
+
+    <h2>Related Commerce &amp; CX Guides</h2>
+    <div class="pill-list">
+      <a class="pill" href="/tools/truemargin/">TrueMargin Shopify Audit &rarr;</a>
+      <a class="pill" href="/tools/csr-qa-studio/">CSR QA Studio &rarr;</a>
+      <a class="pill" href="/tools/">All 9 Tools &rarr;</a>
+    </div>
+
+    <footer class="footer">
+      <span><a href="/">Harold Castro</a> &middot; <a href="/tools/">Tools &amp; Guides</a></span>
+      <span><a href="https://github.com/haroldjpcastro/dispute-shield" target="_blank" rel="noopener noreferrer">Source Repository</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('app_theme', next); } catch (_) {}
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#F3F7F5' : '#060A08');
+      });
+    })();
+  </script>
+</body>
+</html>
