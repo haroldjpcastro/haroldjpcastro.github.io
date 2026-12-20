@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F7F5' : '#060A08');
+    })();
+  </script>
+  <title>D&amp;D Free-Time Clock &amp; 46 CFR Part 541 Guide | Demurrage &amp; Detention Audit</title>
+  <meta name="description" content="How to audit ocean container demurrage and detention invoices against FMC 46 CFR Part 541 (§541.5–§541.8) and UIIA Section E.6 rules, with a synthetic worked example.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/tools/dd-dispute-auditor/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/tools/dd-dispute-auditor/">
+  <meta property="og:title" content="D&amp;D Free-Time Clock &amp; 46 CFR Part 541 Guide | Demurrage &amp; Detention Audit">
+  <meta property="og:description" content="Deterministic LFD clock, 17-point §541.6 checklist, NVOCC/UIIA branching, and a synthetic Day-37 late-issuance worked example.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="D&amp;D Free-Time Clock &amp; 46 CFR Part 541 Guide">
+  <meta name="twitter:description" content="Browser-local D&amp;D invoice audit workflow citing eCFR 46 CFR Part 541 and UIIA Section E.6.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tools/guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://haroldjpcastro.github.io/tools/dd-dispute-auditor/#webpage",
+        "url": "https://haroldjpcastro.github.io/tools/dd-dispute-auditor/",
+        "name": "D&D Free-Time Clock & 46 CFR Part 541 Guide",
+        "description": "Audit ocean container demurrage and detention invoices against FMC 46 CFR Part 541 and UIIA Section E.6 rules before paying.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://haroldjpcastro.github.io/dd-dispute-auditor/#app",
+        "name": "D&D Free-Time Clock & 46 CFR Part 541 Dispute Builder",
+        "url": "https://haroldjpcastro.github.io/dd-dispute-auditor/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Zero-login browser-local ocean container demurrage and detention invoice auditor enforcing 46 CFR Part 541 and UIIA Section E.6 checks.",
+        "author": { "@type": "Person", "@id": "https://haroldjpcastro.github.io/#harold-castro", "name": "Harold Castro", "url": "https://haroldjpcastro.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://haroldjpcastro.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://haroldjpcastro.github.io/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "D&D Dispute Auditor", "item": "https://haroldjpcastro.github.io/tools/dd-dispute-auditor/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">HC</span><span>Harold Castro</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#systems">Portfolio</a>
+        <a href="/tools/" class="active">Tools &amp; Guides</a>
+        <a href="https://haroldjpcastro.github.io/dd-dispute-auditor/" target="_blank" rel="noopener noreferrer">Launch App &#8599;</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/tools/">Tools</a><span>/</span>
+      <span aria-current="page">D&amp;D Dispute Auditor</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">Commerce &amp; 3PL &middot; Regulatory Invoice Audit</div>
+      <h1>D&amp;D Free-Time Clock &amp; 46 CFR Part 541 / UIIA Dispute Builder</h1>
+      <p class="lead">
+        Verify Last Free Day (LFD), tiered daily storage rates, 30-day issuance clocks, and all mandatory 46 CFR §541.6 invoice elements—or switch to contractual UIIA Section E.6 checks—before paying ocean container demurrage and detention bills.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://haroldjpcastro.github.io/dd-dispute-auditor/" target="_blank" rel="noopener noreferrer">Launch D&amp;D Auditor &#8599;</a>
+        <a class="btn btn-ghost" href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer">Ask About a Custom Workflow</a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Who It&rsquo;s For</h2>
+      <p>US ocean container importers, DTC/e-commerce COOs, import logistics managers, and drayage dispatchers who need deterministic demurrage &amp; detention (D&amp;D) checks without uploading confidential carrier bills to a third-party SaaS platform.</p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-label">1. Inputs</div>
+          <p>Legal regime (FMC BCO, NVOCC Pass-Through, or UIIA Motor Carrier), container/MBL metadata, availability &amp; return dates, tiered daily rates, and binary checklist statuses.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">2. Steps</div>
+          <p>Deterministic UTC math computes LFD (working vs. calendar days), billable accrual days, rate variance, and §541.7(a)/(b) or EP Addendum billing-window compliance.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-label">3. Output</div>
+          <p>A formal, citation-backed dispute email draft, print-to-PDF notice, attached-evidence checklist, Summary CSV, and optional local browser case log.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Synthetic Worked Example (Sample Void Invoice)</h2>
+      <p>Clicking <strong>Load Sample Void Invoice</strong> inside the live app loads this synthetic 40ft HC import demurrage record:</p>
+      <ul>
+        <li><strong>Container / MBL:</strong> <code>MSKU4829104</code> / <code>MAEU948271604</code> (Port Newark / APM Terminal)</li>
+        <li><strong>Free Time:</strong> 4 working days starting Mon <code>2026-10-05</code> &rarr; <strong>LFD = <code>2026-10-08</code></strong></li>
+        <li><strong>Return / Gate-Out:</strong> Sun <code>2026-10-18</code> &rarr; <strong>10 billable calendar days</strong> (Days 1–4 @ $175 + Days 5–10 @ $275 = <strong>$2,350</strong> recomputed vs. <strong>$2,450</strong> billed = <strong>+$100 variance</strong>)</li>
+        <li><strong>Issuance Clock (§541.7(a)):</strong> Invoice issued <code>2026-11-24</code> &rarr; <strong>Day 37</strong> (&gt; 30-calendar-day limit &rarr; <strong>LATE</strong>)</li>
+        <li><strong>Missing §541.6 Elements:</strong> <code>§541.6(d)(2)</code> (digital dispute URL/QR) and <code>§541.6(e)(2)</code> (performance certification)</li>
+        <li><strong>Result:</strong> <strong>STATUTORY VOID — $0 Legal Obligation Basis</strong> (<code>$2,450.00</code> disputed / <code>$0.00</code> undisputed) with a 30-day resolution deadline under <code>§541.8(b)</code>.</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>Honest Limitations &amp; Primary Sources</h2>
+      <ul>
+        <li><strong>Not Legal Advice:</strong> Outputs are operational audit flags and draft dispute notices, not legal counsel or a guarantee of waiver/dismissal.</li>
+        <li><strong>46 CFR §541.4 Removal:</strong> The D.C. Circuit vacated 46 CFR §541.4 on Sept 23, 2025 (formally removed effective Dec 29, 2025). This tool does <em>not</em> cite §541.4 as an active bar to billing motor carriers.</li>
+        <li><strong>Zero OCR / Zero Server Upload:</strong> Structured manual inputs and optional CSV uploads replace brittle scanned-PDF regex parsing.</li>
+        <li><strong>Primary References:</strong>
+          <a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.6" target="_blank" rel="noopener noreferrer">eCFR 46 CFR §541.6</a> &middot;
+          <a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.7" target="_blank" rel="noopener noreferrer">eCFR 46 CFR §541.7</a> &middot;
+          <a href="https://uiia.intermodal.org/" target="_blank" rel="noopener noreferrer">UIIA (Intermodal Association of North America)</a>.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>Related Commerce &amp; 3PL Guides</h2>
+      <div class="grid-2">
+        <article class="tool-card">
+          <div>
+            <div class="tool-meta">Fulfillment Reconciliation</div>
+            <h3>3PL Invoice Auditor</h3>
+            <p>Audit warehouse invoice CSVs against contracted rate cards for storage, pick-fee, and surcharge variances.</p>
+          </div>
+          <div class="tool-links"><a href="/tools/3pl-invoice-auditor/">Read Guide &rarr;</a></div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-meta">Import Unit Economics</div>
+            <h3>LandedMargin</h3>
+            <p>Allocate ocean freight, insurance, duties, and entry fees across SKUs by CBM, weight, or FOB value.</p>
+          </div>
+          <div class="tool-links"><a href="/tools/landed-margin/">Read Guide &rarr;</a></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Built by <a href="/">Harold Castro</a> &middot; <a href="/tools/">All Operational Tools &amp; Guides</a></p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#F3F7F5' : '#060A08');
+        try { localStorage.setItem('app_theme', next); } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
