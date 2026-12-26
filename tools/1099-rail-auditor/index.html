@@ -131,7 +131,7 @@
         <li><strong>Northwind Audio Assets ($42 Direct Deposit, Royalties):</strong> <strong>Trap caught — still reportable</strong> on 1099-MISC Box 2 ($10 unchanged).</li>
         <li><strong>Carlos Vega Operations LLC ($4,200 Zelle, Missing W-9):</strong> Action required; surfaces <strong>$1,008</strong> in 24% backup-withholding exposure.</li>
         <li><strong>Studio North Design ($480 Check, $115.20 withheld):</strong> <strong>Any-dollar rule — still reportable</strong> regardless of threshold.</li>
-        <li><strong>Summit Law Portal ($2,400, blank/portal rail):</strong> Flagged <strong>Amber (Ambiguous Rail)</strong> with inline manual override so you can verify whether it processed via card or ACH.</li>
+        <li><strong>Summit Law Portal ($2,400, memo <code>LawPay #88412</code>):</strong> Flagged <strong>Amber (Ambiguous Rail)</strong> with a reversible inline override so you can verify whether it processed via card or ACH.</li>
         <li><strong>IRIS E-File Mandate:</strong> With 4 W-2s + 6 reportable 1099s = <strong>10 aggregate returns</strong>, T.D. 9972 triggers mandatory electronic filing via <strong>IRS IRIS</strong> (legacy FIRE system is retired).</li>
       </ul>
     </section>
@@ -142,6 +142,7 @@
         <li><strong>Not tax, legal, or accounting advice:</strong> This is a deterministic readiness and diagnostic tool only. Always verify final filings with your CPA or IRS IRIS.</li>
         <li><strong>State thresholds vary:</strong> Many U.S. states have <strong>not</strong> conformed to the federal $2,000 threshold and may still require reporting at <strong>$600</strong>.</li>
         <li><strong>No direct e-filing:</strong> The app does not submit forms to the IRS IRIS portal and does not store raw SSNs/EINs in <code>localStorage</code>.</li>
+        <li><strong>1099-K TPSO vs. card rules &amp; penalty scope:</strong> The $20,000 &amp; &gt;200-transaction threshold applies to TPSOs only (both must be exceeded); payment cards have no minimum. The penalty estimator models <em>late IRS returns only</em>; late recipient statements can incur a separate penalty (<a href="https://www.irs.gov/instructions/i1099k" target="_blank" rel="noopener noreferrer">IRS 1099-K instructions</a> &middot; <a href="https://www.irs.gov/payments/information-return-penalties" target="_blank" rel="noopener noreferrer">IRS penalty guidance</a>).</li>
         <li><strong>Primary sources:</strong> <a href="https://www.irs.gov/pub/irs-pdf/p1099.pdf" target="_blank" rel="noopener noreferrer">IRS 2026 Publication 1099</a> &middot; <a href="https://www.irs.gov/instructions/i1099mec" target="_blank" rel="noopener noreferrer">IRS Instructions for Forms 1099-MISC &amp; 1099-NEC (12/2026)</a>.</li>
       </ul>
     </section>
